@@ -351,6 +351,14 @@ if (reelsEl) {
   let cur = +getComputedStyle(reelsEl).getPropertyValue('--i') || 0, sound = false;
   const show = i => {
     cur = (i + reels.length) % reels.length; reelsEl.style.setProperty('--i', cur);
+    // endless loop: each reel sits at its shortest distance from the centre, so there is always a reel on both sides
+    const N = reels.length;
+    reels.forEach((r, n) => {
+      let d = ((n - cur) % N + N) % N; if (d > N / 2) d -= N;
+      const was = r.style.getPropertyValue('--d');
+      if (was !== '' && Math.abs(d - +was) > 1) { r.classList.add('jump'); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('jump'))) }  // wrapping round: snap, don't sweep
+      r.style.setProperty('--d', d);
+    });
     reels.forEach((r, n) => { const on = n === cur, v = $('video', r); r.classList.toggle('on', on); r.classList.toggle('sound', on && sound); v.muted = !(on && sound); on && canMove ? v.play().catch(() => { }) : v.pause() });
     prods.forEach((p, n) => p.classList.toggle('on', n === cur));
   };
