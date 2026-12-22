@@ -11,164 +11,107 @@
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=202611181820">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=202612225">
 </head>
 <body>
 
-<!-- 1 · ANNOUNCEMENT -->
-<div class="announce2"><a href="faq.html">Need help? FAQ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><div class="ann-rot" aria-live="polite"><p class="on">Season sale · 15% off store-wide</p><p>DM or WhatsApp us to order</p><p>Free delivery within 50 km of Zirakpur</p></div><a href="contact.html">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-
-<!-- 2 · HEADER: logo · search · icons, then centred navigation -->
-<header>
-  <div class="head2">
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <a class="logo" href="index.html" aria-label="Pretty Petals home"><img class="mark-img" src="assets/pp-logo-plum.png" alt="Pretty Petals"></a>
-    <button class="search sbar" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>What can we help you find?</span></button>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce2"><div class="ann-rot"><p class="on">Free delivery within 50 km of Zirakpur</p><p>Order by DM or WhatsApp</p><p>Season sale, 15% off store-wide</p></div></div>
+<header class="head">
+  <div class="head-in">
+    <div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <nav aria-label="Main"><ul class="nav" id="nav">
+        <li><a class="nav-link" href="collections.html" data-match="collection.html product.html">Shop</a>
+          <div class="mega"><div class="mega-in">
+            <div class="mcols">
+              <div><a class="mcol-h" href="collection.html?c=crockery">Crockery and table</a><ul class="mcol"><li><a href="collection.html?c=crockery">Everyday plates</a></li><li><a href="collection.html?c=crockery">Bowls and platters</a></li><li><a href="collection.html?c=crockery">Salt and pepper sets</a></li><li><a href="collection.html?c=drinkware">Mugs and cups</a></li><li><a href="collection.html?c=drinkware">Tumblers and bottles</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=decor">Home decor</a><ul class="mcol"><li><a href="product.html">Statement furniture</a></li><li><a href="collection.html?c=decor">Cushions and throws</a></li><li><a href="collection.html?c=decor">Baskets and storage</a></li><li><a href="collection.html?c=decor">Wall clocks</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=resin">Resin art</a><ul class="mcol"><li><a href="product-custom.html">Faith keepsakes</a></li><li><a href="collection.html?c=resin">Trays and platters</a></li><li><a href="product-custom.html">Name plates</a></li><li><a href="product-custom.html">Custom pieces</a></li></ul></div>
+              <div><a class="mcol-h" href="gifting.html">Gifting</a><ul class="mcol"><li><a href="gifting.html">Festive hampers</a></li><li><a href="gifting.html#corporate">Corporate gifting</a></li><li><a href="gift-card.html">Gift cards</a></li></ul></div>
+            </div>
+            <div class="mpics"><a href="collection.html?c=crockery"><img loading="lazy" src="assets/products/plate-watermelon.jpg" alt=""><span>New plates</span></a><a href="gifting.html"><img loading="lazy" src="assets/gifting/floral.jpg" alt=""><span>Hampers, made to order</span></a></div>
+          </div></div></li>
+        <li><a class="nav-link" href="gifting.html">Gifting</a></li>
+        <li><a class="nav-link" href="product-custom.html">Custom orders</a></li>
+        <li><a class="nav-link" href="about.html">Our story</a></li>
+        <li><a class="nav-link" href="contact.html">Visit us</a></li>
+      </ul></nav>
+    </div>
+    <a class="logo" href="index.html" aria-label="Pretty Petals home"><img src="assets/pp-logo-plum.png" alt="Pretty Petals"></a>
     <div class="head-right">
-      <button class="search icon-btn sicon" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.6-5 8-5s6.4 1.4 8 5"/></svg></button>
+      <button class="search icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+      <a class="icon-btn acct-btn" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.6-5 8-5s6.4 1.4 8 5"/></svg></a>
       <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 13H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart-n" id="cartN">0</span></button>
     </div>
   </div>
-  <nav class="nav2" aria-label="Main">
-    <ul class="nav" id="nav">
-      <li><a class="nav-link" href="collections.html" data-match="collection.html product.html" aria-haspopup="true">Shop <span class="ch" aria-hidden="true"></span></a>
-          <div class="mega" role="group" aria-label="Shop">
-            <div class="mega-in2">
-              <div class="mcols">
-                <div class="mcol"><a class="mcol-h" href="collection.html">Crockery &amp; Table <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="collection.html">Everyday Plates</a></li><li><a href="collection.html">Bowls &amp; Platters</a></li><li><a href="collection.html">Salt &amp; Pepper Sets</a></li><li><a href="collection.html">Mugs &amp; Cups</a></li><li><a href="collection.html">Tumblers &amp; Bottles</a></li><li><a href="collection.html">View all Crockery</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="collection.html">Home Decor <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="product.html">Statement Furniture</a></li><li><a href="collection.html">Cushions &amp; Throws</a></li><li><a href="collection.html">Baskets &amp; Storage</a></li><li><a href="collection.html">Wall Clocks</a></li><li><a href="collection.html">View all Decor</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="product-custom.html">Resin Art <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="product-custom.html">Faith Keepsakes</a></li><li><a href="collection.html">Trays &amp; Platters</a></li><li><a href="product-custom.html">Name Plates</a></li><li><a href="product-custom.html">Custom Pieces</a></li><li><a href="collection.html">View all Resin</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="gifting.html">Gifting <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="gifting.html">Festive Hampers</a></li><li><a href="gifting.html#corporate">Corporate Gifting</a></li><li><a href="collection.html">Gifts under ₹1,000</a></li><li><a href="gift-card.html">Gift Cards</a></li><li><a href="gifting.html">View all Gifts</a></li></ul></div>
-                <a class="mcol-all" href="collections.html">View all collections <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-              </div>
-              <a class="mpromo" href="gifting.html"><img src="assets/gifting/floral.jpg" alt="Gold mesh festive hamper with ivory flowers"><span>Festive hampers, made to order</span></a>
-            </div>
-          </div></li>
-      <li><a class="nav-link" href="gifting.html">Gifting</a></li>
-      <li><a class="nav-link" href="product-custom.html">Custom Orders</a></li>
-      <!-- seasonal: switch back on for Diwali --><!-- <li><a class="nav-link hl" href="collection.html?c=festive">Festive Edit</a></li> -->
-      <li><a class="nav-link" href="about.html">Our Story</a></li>
-      <li><a class="nav-link" href="contact.html">Visit Us</a></li>
-    </ul>
-  </nav>
 </header>
 
-<main>
-
-<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a><span><a href="collections.html">Shop</a></span><span><a href="collection.html">Statement Furniture</a></span><span>Wristwatch Coffee Table Set</span></nav>
-<section class="wrap pdp pdp2">
-  <div class="pdp-gal"><div class="pdp-thumbs"><button aria-current="true" data-src="assets/products/watch-table.jpg"><img src="assets/products/watch-table.jpg" alt=""></button><button aria-current="false" data-src="assets/products/watch-flat.jpg"><img src="assets/products/watch-flat.jpg" alt=""></button><button aria-current="false" data-src="assets/products/watch-dial.jpg"><img src="assets/products/watch-dial.jpg" alt=""></button><button aria-current="false" data-src="assets/video/statement.jpg"><img src="assets/video/statement.jpg" alt=""></button></div><div class="pdp-main"><span class="pdp-stars" aria-label="Rated 4.9 out of 5">★★★★★</span><img id="pdpMain" src="assets/products/watch-table.jpg" alt="Product photo"></div></div>
+<main id="main">
+<section class="pdp">
+  <div class="pdp-gal" tabindex="0" role="group" aria-label="Product photos">
+    <div><img src="assets/products/watch-table.jpg" alt="Pair of gold wristwatch-shaped nesting coffee tables"></div>
+    <div><img src="assets/products/watch-dial.jpg" alt="Gear dial under the glass top"></div>
+    <div><video muted loop playsinline preload="none" poster="assets/web/statement.jpg" data-src="assets/web/statement.mp4" data-inview aria-label="The table being shown in the store"></video></div>
+    <div><img loading="lazy" src="assets/products/watch-flat.jpg" alt="Both tables seen from above"></div>
+  </div>
   <div class="pdp-info">
-    <div class="pdp-top"><div><h1>Wristwatch Coffee Table Set</h1><p class="pdp-sub">Statement Furniture</p></div><span class="pdp-stock">In stock</span></div>
-    <div class="pdp-meta"><span>Item no. PP-1042</span><a href="#pdpTabs" data-open-tab="reviews">12 reviews</a></div>
-    <p class="pdp-price"><span id="pdpPrice">₹24,999</span></p>
-    <div class="opt"><div class="opts radios" data-out="#optSet" role="radiogroup" aria-label="Set"><button aria-pressed="true" data-v="Nesting pair" data-price="24999"><i></i>Nesting pair</button><button aria-pressed="false" data-v="Large table only" data-price="14999"><i></i>Large only</button><button aria-pressed="false" data-v="Small table only" data-price="11999"><i></i>Small only</button></div><span hidden data-opt-label id="optSet">Nesting pair</span></div>
-    <div class="opt opt-fin"><span class="flabel">Finish <b id="optFin">Antique gold</b></span>
-      <div class="opts sw" data-out="#optFin"><button aria-pressed="true" style="--c:#B08D57" data-v="Antique gold" aria-label="Antique gold"></button><button aria-pressed="false" style="--c:#C9C3BA" data-v="Brushed silver" aria-label="Brushed silver"></button><button aria-pressed="false" style="--c:#3E2630" data-v="Gunmetal" aria-label="Gunmetal"></button></div></div>
-    <p class="pdp-lead">Two oversized wristwatches, one very good conversation starter. The dials sit under glass with gear detailing, the gold straps curve down to form the legs, and the smaller table tucks neatly under the larger one.</p>
-    <div class="pdp-buy"><div class="qty pdp-qty"><button data-d="-1" aria-label="Fewer">−</button><span id="pdpQty">1</span><button data-d="1" aria-label="More">+</button></div>
-      <button class="pdp-wish" type="button" aria-label="Save to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
-      <button class="btn btn-solid js-add js-pdp pdp-add" data-name="Wristwatch Coffee Table Set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 13H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to cart</button></div>
-    <p class="pdp-fine">Inclusive of all taxes · Cash on delivery available · <a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Ask us on DM</a></p>
-  </div>
-</section>
-<section class="wrap pdp-tabs" id="pdpTabs">
-  <div class="ptabs" role="tablist" aria-label="Product information">
-    <button role="tab" aria-selected="true" aria-controls="pt-details" id="t-details" data-tab="details">Details</button>
-    <button role="tab" aria-selected="false" aria-controls="pt-care" id="t-care" data-tab="care" tabindex="-1">Care</button>
-    <button role="tab" aria-selected="false" aria-controls="pt-delivery" id="t-delivery" data-tab="delivery" tabindex="-1">Delivery &amp; returns</button>
-    <button role="tab" aria-selected="false" aria-controls="pt-reviews" id="t-reviews" data-tab="reviews" tabindex="-1">Reviews (12)</button>
-  </div>
-  <div class="ptab-panel" role="tabpanel" id="pt-details" aria-labelledby="t-details"><ul><li>Nesting pair: large and small table</li><li>Glass tops over gear-detailed dials</li><li>Metal frame in antique gold finish</li><li>Large: 90 cm wide · Small: 60 cm wide (sample sizes)</li></ul></div>
-  <div class="ptab-panel" role="tabpanel" id="pt-care" aria-labelledby="t-care" hidden><p>Wipe the glass with a soft, dry cloth. Avoid harsh cleaners on the gold finish. Use coasters for hot cups.</p></div>
-  <div class="ptab-panel" role="tabpanel" id="pt-delivery" aria-labelledby="t-delivery" hidden><p>Large furniture ships within 5–8 days across India and is delivered by our partner team. Free delivery in the Chandigarh tricity. Exchanges on damage in transit within 48 hours of delivery.</p><p>Every piece is inspected and packed by hand in Zirakpur, with free gift wrapping and a handwritten note on request.</p></div>
-  <div class="ptab-panel ptab-rev" role="tabpanel" id="pt-reviews" aria-labelledby="t-reviews" hidden><div class="rev-wrap">
-    <div class="rev-score"><div class="big">4.9</div><div class="stars" style="color:var(--moss);letter-spacing:3px;margin:8px 0 4px">★★★★★</div><p style="color:var(--muted)">Based on 12 reviews</p>
-      <div class="rev-bars"><div>5<i style="--w:88%"></i>11</div><div>4<i style="--w:8%"></i>1</div><div>3<i style="--w:0%"></i>0</div><div>2<i style="--w:0%"></i>0</div><div>1<i style="--w:0%"></i>0</div></div>
-      <p class="kick" style="margin:0">Sample reviews: replace before launch</p></div>
-    <div class="rev-list">
-      <article><div class="stars">★★★★★</div><h4>Everyone asks about it</h4><p>It is the first thing guests notice. The glass tops are thick and the gold finish looks even better in person.</p><p class="who">Sample review · Verified buyer</p></article>
-      <article><div class="stars">★★★★★</div><h4>Packed beautifully</h4><p>Arrived in perfect condition with so much padding. The smaller table slides under the big one exactly as shown.</p><p class="who">Sample review · Verified buyer</p></article>
-      <article><div class="stars">★★★★☆</div><h4>Worth the wait</h4><p>Took a few days longer than I expected but the team kept me updated on WhatsApp the whole time.</p><p class="who">Sample review · Verified buyer</p></article>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span><a href="collections.html">Shop</a></span><span><a href="collection.html?c=decor">Home decor</a></span></nav>
+    <h1>Wristwatch Coffee Table Set</h1>
+    <p class="pdp-price" id="pdpPrice">₹24,999</p>
+    <p class="pdp-lead">Two oversized wristwatches, one very good conversation starter. The dials sit under glass, the gold straps curve down to form the legs, and the smaller table tucks under the larger one.</p>
+    <div class="opt"><span class="flabel">Set <b id="optSet">Nesting pair</b></span><div class="opts" data-out="#optSet" role="group" aria-label="Set"><button aria-pressed="true" data-v="Nesting pair" data-price="24999">Nesting pair</button><button aria-pressed="false" data-v="Large table only" data-price="14999">Large only</button><button aria-pressed="false" data-v="Small table only" data-price="11999">Small only</button></div></div>
+    <div class="opt"><span class="flabel">Finish <b id="optFin">Antique gold</b></span>
+      <div class="opts sw" data-out="#optFin" role="group" aria-label="Finish"><button aria-pressed="true" style="--c:#B08D57" data-v="Antique gold" aria-label="Antique gold"></button><button aria-pressed="false" style="--c:#C9C3BA" data-v="Brushed silver" aria-label="Brushed silver"></button><button aria-pressed="false" style="--c:#3A3638" data-v="Gunmetal" aria-label="Gunmetal"></button></div></div>
+    <div class="pdp-buy"><div class="qty"><button data-d="-1" aria-label="Fewer">−</button><span id="pdpQty" aria-live="polite">1</span><button data-d="1" aria-label="More">+</button></div>
+      <button class="btn btn-solid js-add js-pdp" data-name="Wristwatch Coffee Table Set">Add to cart</button>
+      <button class="pdp-wish" type="button" aria-label="Save to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></div>
+    <p class="pdp-fine">In stock. Taxes included, cash on delivery available. <a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Ask us on DM</a></p>
+    <div class="acc">
+      <details open><summary>Details</summary><div class="body"><ul><li>Nesting pair: large and small table</li><li>Glass tops over gear-detailed dials</li><li>Metal frame in antique gold finish</li><li>Large 90 cm wide, small 60 cm wide (sample sizes)</li></ul></div></details>
+      <details><summary>Care</summary><div class="body"><p>Wipe the glass with a soft, dry cloth. Avoid harsh cleaners on the gold finish. Use coasters for hot cups.</p></div></details>
+      <details><summary>Delivery and returns</summary><div class="body"><p>Large furniture ships within 5–8 days across India and is delivered by our partner team. Free delivery in the Chandigarh tricity. Exchanges on damage in transit within 48 hours of delivery.</p><p>Every piece is inspected and packed by hand in Zirakpur, with free gift wrapping and a handwritten note on request.</p></div></details>
     </div>
-  </div></div>
+  </div>
 </section>
-<section class="fc-band" aria-label="Pairs well with">
-  <div class="wrap fc-head"><h2 class="h-section">Pieces that pair well,<br>picked from the same shelves.</h2>
-    <div class="fc-ctl"><div class="sarrs"><button class="sarr" data-fc="-1" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr" data-fc="1" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><a class="fc-btn" href="collection.html">Explore the shop</a></div></div>
-  <div class="fc-view"><div class="fc-track" id="fcTrack">
-      <a class="fc-item on" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/plate-cherie.jpg" alt="Pink striped plate with cherries"></div><div class="fc-meta"><span>Ma Chérie Plate</span><b>₹695</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/resin-faith.jpg" alt="Round resin devotional stands"></div><div class="fc-meta"><span>Faith Keepsake Stand</span><b>₹2,495</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/cushion-sunflower.jpg" alt="Cream cushion with tufted mustard sunflowers"></div><div class="fc-meta"><span>Sunflower Tufted Cushion</span><b>₹1,295</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/resin-trays.jpg" alt="Resin trays with pressed flowers"></div><div class="fc-meta"><span>Floral Resin Trays</span><b>₹1,995</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/basket-heart.jpg" alt="Woven heart-shaped rattan baskets"></div><div class="fc-meta"><span>Rattan Heart Baskets</span><b>₹1,895</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt="Row of colourful character tumblers"></div><div class="fc-meta"><span>Character Tumblers</span><b>₹899</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/clock-race.jpg" alt="Racing-themed wall clock"></div><div class="fc-meta"><span>Racer Wall Clock</span><b>₹3,995</b></div></a>
-      <a class="fc-item" href="product.html"><div class="fc-im"><img loading="lazy" src="assets/products/sp-dice.jpg" alt="Red and white dice salt and pepper shakers"></div><div class="fc-meta"><span>Dice Salt &amp; Pepper</span><b>₹645</b></div></a>
-  </div></div>
-</section>
+<section class="section"><div class="wrap sec-row"><h2 class="h-section">From the same shelves</h2><a class="tlink" href="collection.html?c=decor"><span>Shop home decor</span></a></div>
+  <div class="pgrid-static four">
+      <article class="card" data-cat="" data-price="3995">
+        <div class="im"><a href="product.html" aria-label="Racer Wall Clock" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/clock-race.jpg" alt="Black round wall clock with toy cars as hour markers"><button class="qadd" data-name="Racer Wall Clock" data-price="3995" data-meta="Wall Clocks" aria-label="Add Racer Wall Clock to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Racer Wall Clock</a></h3><p class="price">₹3,995</p></div>
+      </article>
+      <article class="card" data-cat="" data-price="3495">
+        <div class="im"><a href="product.html" aria-label="Sunflower Tufted Throw" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/throw-sunflower.jpg" alt="Cream throw with tufted sunflowers"><button class="qadd" data-name="Sunflower Tufted Throw" data-price="3495" data-meta="Soft Furnishing" aria-label="Add Sunflower Tufted Throw to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Sunflower Tufted Throw</a></h3><p class="price">₹3,495</p></div>
+      </article>
+      <article class="card" data-cat="" data-price="1895">
+        <div class="im"><a href="product.html" aria-label="Rattan Heart Baskets" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/basket-heart.jpg" alt="Woven heart-shaped rattan baskets"><button class="qadd" data-name="Rattan Heart Baskets" data-price="1895" data-meta="Storage &amp; Styling" aria-label="Add Rattan Heart Baskets to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Rattan Heart Baskets</a></h3><p class="price">₹1,895</p></div>
+      </article>
+      <article class="card" data-cat="" data-price="1995">
+        <div class="im"><a href="product.html" aria-label="Floral Resin Trays" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/resin-trays.jpg" alt="Gold-edged decorative resin trays"><button class="qadd" data-name="Floral Resin Trays" data-price="1995" data-meta="Resin Art" aria-label="Add Floral Resin Trays to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Floral Resin Trays</a></h3><p class="price">₹1,995</p></div>
+      </article>
+  </div></section>
+<div class="buybar"><b data-price-out>₹24,999</b><button class="btn btn-solid">Add to cart</button></div>
 </main>
 
 <footer class="site">
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <img class="mark-img" src="assets/pp-logo-gold.png" alt="Pretty Petals">
-        <p class="blurb">Pretty things for your pretty home. Decor, crockery, gifting and resin art from Zirakpur.</p>
-        <div class="news">
-          <h5>Stay updated</h5>
-          <p>New arrivals and festive edits, straight to your inbox.</p>
-          <form id="newsForm" data-demo="Thank you. Newsletter sign-up goes live with the Shopify store."><input type="email" required placeholder="Your e-mail" aria-label="Email address"><button class="btn btn-light" type="submit">Subscribe</button></form>
-        </div>
-      </div>
-      <div>
-        <h5>Shop</h5>
-        <ul>
-          <li><a href="collection.html">Best sellers</a></li>
-          <li><a href="collection.html">Crockery</a></li>
-          <li><a href="collection.html">Home decor</a></li>
-          <li><a href="product-custom.html">Resin art</a></li>
-          <li><a href="gifting.html">Gifting</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Customer care</h5>
-        <ul>
-          <li><a href="faq.html">FAQs</a></li>
-          <li><a href="policy.html">Shipping</a></li>
-          <li><a href="policy.html">Returns &amp; refunds</a></li><li><a href="login.html">My account</a></li><li><a href="gift-card.html">Gift cards</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">Our story</a></li><li><a href="contact.html">Contact</a></li>
-          <!-- <li><a href="blog.html">Petal Notes</a></li> -->
-          <li><a href="contact.html">Visit the store</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Contact</h5>
-        <ul>
-          <li>Chandigarh City Centre (CCC), VIP Road, Zirakpur, Punjab 140603</li>
-          <li><a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">DM or WhatsApp to order</a></li>
-        </ul>
-        <div class="social">
-          <a href="https://www.instagram.com/prettypetals.home" target="_blank" rel="noopener" aria-label="Instagram @prettypetals.home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a href="https://www.instagram.com/pretty.petalss._" target="_blank" rel="noopener" aria-label="Instagram @pretty.petalss._ (resin studio)"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© 2026 Pretty Petals. All rights reserved.</span>
-      <nav aria-label="Legal"><a href="policy.html">Refund policy</a><a href="policy.html">Privacy policy</a><a href="policy.html">Terms of service</a></nav>
-    </div>
+  <div class="f-top">
+    <p class="f-line">Pretty things for your pretty home.</p>
+    <div class="news"><label for="fMail">Hear about new arrivals and festive edits first.</label>
+      <form data-demo="Thank you. Newsletter sign-up goes live with the Shopify store."><input id="fMail" type="email" required placeholder="Your email" autocomplete="email"><button type="submit">Sign up</button></form></div>
   </div>
+  <div class="fgrid">
+    <div><h3>Shop</h3><ul><li><a href="collection.html?c=crockery">Crockery</a></li><li><a href="collection.html?c=decor">Home decor</a></li><li><a href="collection.html?c=resin">Resin art</a></li><li><a href="gifting.html">Gifting</a></li><li><a href="gift-card.html">Gift cards</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="faq.html">FAQs</a></li><li><a href="policy.html">Shipping</a></li><li><a href="policy.html">Returns and refunds</a></li><li><a href="login.html">My account</a></li></ul></div>
+    <div><h3>Pretty Petals</h3><ul><li><a href="about.html">Our story</a></li><li><a href="product-custom.html">Custom orders</a></li><li><a href="contact.html">Visit us</a></li></ul></div>
+    <div><h3>The store</h3><address>Chandigarh City Centre (CCC), VIP Road, Zirakpur, Punjab 140603</address><ul><li><a href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener">Get directions</a></li><li><a href="https://www.instagram.com/prettypetals.home" target="_blank" rel="noopener">Instagram @prettypetals.home</a></li><li><a href="https://www.instagram.com/pretty.petalss._" target="_blank" rel="noopener">Resin studio @pretty.petalss._</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Pretty Petals</span><nav aria-label="Legal"><a href="policy.html">Refund policy</a><a href="policy.html">Privacy policy</a><a href="policy.html">Terms of service</a></nav></div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=202611181620"></script>
+<script src="assets/site.js?v=202612225"></script>
 </body>
 </html>

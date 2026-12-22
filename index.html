@@ -17,468 +17,257 @@
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=202611181820">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=202612225">
 </head>
 <body>
 
-<!-- 1 · ANNOUNCEMENT -->
-<div class="announce2"><a href="faq.html">Need help? FAQ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><div class="ann-rot" aria-live="polite"><p class="on">Season sale · 15% off store-wide</p><p>DM or WhatsApp us to order</p><p>Free delivery within 50 km of Zirakpur</p></div><a href="contact.html">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-
-<!-- 2 · HEADER: logo · search · icons, then centred navigation -->
-<header>
-  <div class="head2">
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <a class="logo" href="index.html" aria-label="Pretty Petals home"><img class="mark-img" src="assets/pp-logo-plum.png" alt="Pretty Petals"></a>
-    <button class="search sbar" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>What can we help you find?</span></button>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce2"><div class="ann-rot"><p class="on">Free delivery within 50 km of Zirakpur</p><p>Order by DM or WhatsApp</p><p>Season sale, 15% off store-wide</p></div></div>
+<header class="head">
+  <div class="head-in">
+    <div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <nav aria-label="Main"><ul class="nav" id="nav">
+        <li><a class="nav-link" href="collections.html" data-match="collection.html product.html">Shop</a>
+          <div class="mega"><div class="mega-in">
+            <div class="mcols">
+              <div><a class="mcol-h" href="collection.html?c=crockery">Crockery and table</a><ul class="mcol"><li><a href="collection.html?c=crockery">Everyday plates</a></li><li><a href="collection.html?c=crockery">Bowls and platters</a></li><li><a href="collection.html?c=crockery">Salt and pepper sets</a></li><li><a href="collection.html?c=drinkware">Mugs and cups</a></li><li><a href="collection.html?c=drinkware">Tumblers and bottles</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=decor">Home decor</a><ul class="mcol"><li><a href="product.html">Statement furniture</a></li><li><a href="collection.html?c=decor">Cushions and throws</a></li><li><a href="collection.html?c=decor">Baskets and storage</a></li><li><a href="collection.html?c=decor">Wall clocks</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=resin">Resin art</a><ul class="mcol"><li><a href="product-custom.html">Faith keepsakes</a></li><li><a href="collection.html?c=resin">Trays and platters</a></li><li><a href="product-custom.html">Name plates</a></li><li><a href="product-custom.html">Custom pieces</a></li></ul></div>
+              <div><a class="mcol-h" href="gifting.html">Gifting</a><ul class="mcol"><li><a href="gifting.html">Festive hampers</a></li><li><a href="gifting.html#corporate">Corporate gifting</a></li><li><a href="gift-card.html">Gift cards</a></li></ul></div>
+            </div>
+            <div class="mpics"><a href="collection.html?c=crockery"><img loading="lazy" src="assets/products/plate-watermelon.jpg" alt=""><span>New plates</span></a><a href="gifting.html"><img loading="lazy" src="assets/gifting/floral.jpg" alt=""><span>Hampers, made to order</span></a></div>
+          </div></div></li>
+        <li><a class="nav-link" href="gifting.html">Gifting</a></li>
+        <li><a class="nav-link" href="product-custom.html">Custom orders</a></li>
+        <li><a class="nav-link" href="about.html">Our story</a></li>
+        <li><a class="nav-link" href="contact.html">Visit us</a></li>
+      </ul></nav>
+    </div>
+    <a class="logo" href="index.html" aria-label="Pretty Petals home"><img src="assets/pp-logo-plum.png" alt="Pretty Petals"></a>
     <div class="head-right">
-      <button class="search icon-btn sicon" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.6-5 8-5s6.4 1.4 8 5"/></svg></button>
+      <button class="search icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+      <a class="icon-btn acct-btn" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.6-5 8-5s6.4 1.4 8 5"/></svg></a>
       <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 13H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart-n" id="cartN">0</span></button>
     </div>
   </div>
-  <nav class="nav2" aria-label="Main">
-    <ul class="nav" id="nav">
-      <li><a class="nav-link" href="collections.html" data-match="collection.html product.html" aria-haspopup="true">Shop <span class="ch" aria-hidden="true"></span></a>
-          <div class="mega" role="group" aria-label="Shop">
-            <div class="mega-in2">
-              <div class="mcols">
-                <div class="mcol"><a class="mcol-h" href="collection.html">Crockery &amp; Table <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="collection.html">Everyday Plates</a></li><li><a href="collection.html">Bowls &amp; Platters</a></li><li><a href="collection.html">Salt &amp; Pepper Sets</a></li><li><a href="collection.html">Mugs &amp; Cups</a></li><li><a href="collection.html">Tumblers &amp; Bottles</a></li><li><a href="collection.html">View all Crockery</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="collection.html">Home Decor <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="product.html">Statement Furniture</a></li><li><a href="collection.html">Cushions &amp; Throws</a></li><li><a href="collection.html">Baskets &amp; Storage</a></li><li><a href="collection.html">Wall Clocks</a></li><li><a href="collection.html">View all Decor</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="product-custom.html">Resin Art <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="product-custom.html">Faith Keepsakes</a></li><li><a href="collection.html">Trays &amp; Platters</a></li><li><a href="product-custom.html">Name Plates</a></li><li><a href="product-custom.html">Custom Pieces</a></li><li><a href="collection.html">View all Resin</a></li></ul></div>
-                <div class="mcol"><a class="mcol-h" href="gifting.html">Gifting <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><ul><li><a href="gifting.html">Festive Hampers</a></li><li><a href="gifting.html#corporate">Corporate Gifting</a></li><li><a href="collection.html">Gifts under ₹1,000</a></li><li><a href="gift-card.html">Gift Cards</a></li><li><a href="gifting.html">View all Gifts</a></li></ul></div>
-                <a class="mcol-all" href="collections.html">View all collections <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-              </div>
-              <a class="mpromo" href="gifting.html"><img src="assets/gifting/floral.jpg" alt="Gold mesh festive hamper with ivory flowers"><span>Festive hampers, made to order</span></a>
-            </div>
-          </div></li>
-      <li><a class="nav-link" href="gifting.html">Gifting</a></li>
-      <li><a class="nav-link" href="product-custom.html">Custom Orders</a></li>
-      <!-- seasonal: switch back on for Diwali --><!-- <li><a class="nav-link hl" href="collection.html?c=festive">Festive Edit</a></li> -->
-      <li><a class="nav-link" href="about.html">Our Story</a></li>
-      <li><a class="nav-link" href="contact.html">Visit Us</a></li>
-    </ul>
-  </nav>
 </header>
 
+<main id="main">
 
-<!-- 3 · HERO CAROUSEL -->
-<section class="hero" aria-label="Featured">
-  <div class="slide on">
-    <div class="hv hv-curve"><img src="assets/store/aisle.jpg" alt="Inside the Pretty Petals store in Zirakpur: lit shelves of crockery, baskets and gifts">
-      <svg class="hv-wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 0H62C22 210 18 390 52 530S96 850 44 1000H0Z"/><path class="s" d="M74 0C34 210 30 390 64 530S108 850 56 1000"/></svg></div>
-    <div class="slide-in">
-      <p class="k">Decor, crockery, gifting and resin art from Zirakpur.</p>
-      <h1>Make Home<br>Pretty.</h1>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="collections.html">Explore the collection</a>
-        <a class="btn btn-outline" href="contact.html">Visit the store</a>
-      </div>
-    </div>
+<!-- 1 · THE WINDOW: live reels side by side; hover or tap brings one forward -->
+<section class="window on-dark">
+  <div class="win-head"><h1>Make home pretty.</h1>
+    <div class="win-side"><p>Plates, decor, hampers and handmade resin.</p><a class="btn btn-light" href="collections.html">Shop the store</a></div></div>
+  <div class="win-row" data-start="2">
+    <div class="pane" style="--at:50% 62%"><video muted loop playsinline preload="none" poster="assets/web/plates.jpg" data-src="assets/web/plates.mp4" aria-label="Hand-painted plates held up one after another"></video>
+      <button class="pane-pick" aria-label="Show Hand-painted plates"></button>
+      <a class="pane-tag" href="collection.html?c=crockery"><b>Hand-painted plates</b><span>from ₹695</span></a>
+      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="pane" style="--at:50% 40%"><video muted loop playsinline preload="none" poster="assets/web/sofa.jpg" data-src="assets/web/sofa.mp4" aria-label="Sunflower cushions and throw being styled on a sofa"></video>
+      <button class="pane-pick" aria-label="Show Sunflower Tufted Cushion"></button>
+      <a class="pane-tag" href="product.html"><b>Sunflower Tufted Cushion</b><span>₹1,295</span></a>
+      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="pane on" style="--at:50% 68%"><video muted loop playsinline preload="none" poster="assets/web/table.jpg" data-src="assets/web/table.mp4" aria-label="Dice and fruit shaped salt and pepper shakers"></video>
+      <button class="pane-pick" aria-label="Show Salt and pepper sets"></button>
+      <a class="pane-tag" href="collection.html?c=crockery"><b>Salt and pepper sets</b><span>from ₹595</span></a>
+      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="pane" style="--at:50% 72%"><video muted loop playsinline preload="none" poster="assets/web/tumblers.jpg" data-src="assets/web/tumblers.mp4" aria-label="Colourful character tumblers on a table"></video>
+      <button class="pane-pick" aria-label="Show Character Tumblers"></button>
+      <a class="pane-tag" href="product.html"><b>Character Tumblers</b><span>₹899</span></a>
+      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="pane" style="--at:50% 70%"><video muted loop playsinline preload="none" poster="assets/web/shell.jpg" data-src="assets/web/shell.mp4" aria-label="Aqua seashell shaped luggage"></video>
+      <button class="pane-pick" aria-label="Show Seashell Luggage Set"></button>
+      <a class="pane-tag" href="product.html"><b>Seashell Luggage Set</b><span>₹7,499</span></a>
+      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
   </div>
-  <div class="slide">
-    <div class="hv hv-pols"><svg class="hv-wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 0H62C22 210 18 390 52 530S96 850 44 1000H0Z"/><path class="s" d="M74 0C34 210 30 390 64 530S108 850 56 1000"/></svg><div class="hv-stage"><span class="hv-circle" aria-hidden="true"></span>
-      <figure class="hv-pol p1" style="--i:0"><img src="assets/store/displays.jpg" alt="Shelves of hand-painted mugs and teapots at the Pretty Petals store"><figcaption>Mugs &amp; teapots</figcaption></figure>
-      <figure class="hv-pol p2" style="--i:1"><img src="assets/products/plate-cherie.jpg" alt="Pink striped Ma Chérie plate"><figcaption>Everyday plates</figcaption></figure>
-      <figure class="hv-pol p3" style="--i:2"><img src="assets/products/sp-set.jpg" alt="Ceramic salt and pepper sets"><figcaption>Table essentials</figcaption></figure></div></div>
-    <div class="slide-in">
-      <p class="k">Your everyday plates, but make them cute.</p>
-      <p class="h1">Set a Prettier<br>Table.</p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="collection.html">Shop crockery</a>
-        <a class="btn btn-outline" href="contact.html">Visit the store</a>
-      </div>
-    </div>
+</section>
+
+<!-- 2 · CATEGORIES -->
+<section class="section" aria-labelledby="hCats">
+  <div class="wrap sec-row"><h2 class="h-section" id="hCats">Shop by category</h2><a class="tlink" href="collections.html"><span>All collections</span></a></div>
+  <div class="cats">
+    <a class="cat c-a" href="collection.html?c=crockery"><img loading="lazy" src="assets/products/plate-lemon.jpg" alt=""><span>Crockery</span></a>
+    <a class="cat c-b" href="collection.html?c=decor"><img loading="lazy" src="assets/store/soft-furnishings.jpg" alt=""><span>Cushions and throws</span></a>
+    <a class="cat c-c" href="collection.html?c=drinkware"><img loading="lazy" src="assets/products/tumbler-blue.jpg" alt=""><span>Drinkware</span></a>
+    <a class="cat c-d" href="collection.html?c=decor"><img loading="lazy" src="assets/store/clock-wall.jpg" alt=""><span>Clocks</span></a>
+    <a class="cat c-e" href="collection.html?c=resin"><img loading="lazy" src="assets/products/resin-trays.jpg" alt=""><span>Resin art</span></a>
   </div>
-  <div class="slide">
-    <div class="hv hv-arch"><svg class="hv-wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 0H62C22 210 18 390 52 530S96 850 44 1000H0Z"/><path class="s" d="M74 0C34 210 30 390 64 530S108 850 56 1000"/></svg><div class="hv-stage">
-      <div class="hv-archim" style="--i:0"><img src="assets/store/hero-resin.jpg" alt="Handmade resin keepsakes with pressed flowers and gold leaf on a shelf at the store"></div>
-      <figure class="hv-pol p4" style="--i:1"><img src="assets/products/resin-faith.jpg" alt="Round resin devotional stands"><figcaption>Keepsakes · trays · clocks</figcaption></figure></div></div>
-    <div class="slide-in">
-      <p class="k">Keepsakes, trays and clocks, with custom pieces made to order.</p>
-      <p class="h1">Poured<br>by Hand.</p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="product-custom.html">Visit the resin studio</a>
-        <a class="btn btn-outline" href="contact.html">Visit the store</a>
-      </div>
-    </div>
+</section>
+
+<!-- 3 · BESTSELLERS -->
+<section class="section" aria-labelledby="hBest">
+  <div class="wrap sec-row"><h2 class="h-section" id="hBest">Bestsellers</h2>
+    <div class="tabs" role="group" aria-label="Filter bestsellers" data-grid="#pgrid"><button class="tab" aria-pressed="true" data-cat="all">All</button><button class="tab" aria-pressed="false" data-cat="crockery">Crockery</button><button class="tab" aria-pressed="false" data-cat="decor">Decor</button><button class="tab" aria-pressed="false" data-cat="under">Under ₹1,000</button></div></div>
+  <div class="pgrid-static twelve" id="pgrid">
+      <article class="card" data-cat="crockery under" data-price="695">
+        <div class="im"><a href="product.html" aria-label="Ma Chérie Plate" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/plate-cherie.jpg" alt="Pink striped plate with cherries and the words Ma Chérie"><button class="qadd" data-name="Ma Chérie Plate" data-price="695" data-meta="Everyday Plate" aria-label="Add Ma Chérie Plate to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Ma Chérie Plate</a></h3><p class="price">₹695</p></div>
+      </article>
+      <article class="card" data-cat="crockery under" data-price="595">
+        <div class="im"><a href="product.html" aria-label="Pineapple Salt &amp; Pepper" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/sp-pineapple.jpg" alt="Pair of ceramic pineapple salt and pepper shakers"><button class="qadd" data-name="Pineapple Salt &amp; Pepper" data-price="595" data-meta="Table Essentials" aria-label="Add Pineapple Salt &amp; Pepper to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Pineapple Salt &amp; Pepper</a></h3><p class="price">₹595</p></div>
+      </article>
+      <article class="card" data-cat="decor" data-price="3495">
+        <div class="im"><a href="product.html" aria-label="Sunflower Tufted Throw" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/throw-sunflower.jpg" alt="Cream throw with tufted green stems and mustard sunflowers"><button class="qadd" data-name="Sunflower Tufted Throw" data-price="3495" data-meta="Soft Furnishing" aria-label="Add Sunflower Tufted Throw to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Sunflower Tufted Throw</a></h3><p class="price">₹3,495</p></div>
+      </article>
+      <article class="card" data-cat="crockery under" data-price="795">
+        <div class="im"><span class="badge">Sale</span><a href="product.html" aria-label="Watermelon Plate" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/plate-watermelon.jpg" alt="Red ribbed plate painted like a watermelon"><button class="qadd" data-name="Watermelon Plate" data-price="795" data-meta="Everyday Plate" aria-label="Add Watermelon Plate to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Watermelon Plate</a></h3><p class="price">₹795<s>₹895</s></p></div>
+      </article>
+      <article class="card" data-cat="decor" data-price="1895">
+        <div class="im"><a href="product.html" aria-label="Rattan Heart Baskets" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/basket-heart.jpg" alt="Woven heart-shaped rattan baskets on a shelf"><button class="qadd" data-name="Rattan Heart Baskets" data-price="1895" data-meta="Storage &amp; Styling" aria-label="Add Rattan Heart Baskets to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Rattan Heart Baskets</a></h3><p class="price">₹1,895</p></div>
+      </article>
+      <article class="card" data-cat="under" data-price="899">
+        <div class="im"><span class="badge">New</span><a href="product.html" aria-label="Character Tumblers" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/tumbler-set.jpg" alt="Row of four colourful character tumblers with straw lids"><button class="qadd" data-name="Character Tumblers" data-price="899" data-meta="Drinkware" aria-label="Add Character Tumblers to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Character Tumblers</a></h3><p class="price">₹899</p></div>
+      </article>
+      <article class="card" data-cat="decor" data-price="2495">
+        <div class="im"><span class="badge">Made to order</span><a href="product.html" aria-label="Faith Keepsake Stand" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/resin-faith.jpg" alt="Round resin devotional stands on a store shelf"><button class="qadd" data-name="Faith Keepsake Stand" data-price="2495" data-meta="Resin Art" aria-label="Add Faith Keepsake Stand to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Faith Keepsake Stand</a></h3><p class="price">₹2,495</p></div>
+      </article>
+      <article class="card" data-cat="crockery under" data-price="695">
+        <div class="im"><span class="badge">New</span><a href="product.html" aria-label="Blossom Plate" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/plate-blossom.jpg" alt="Cream plate scattered with pink flowers"><button class="qadd" data-name="Blossom Plate" data-price="695" data-meta="Everyday Plate" aria-label="Add Blossom Plate to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Blossom Plate</a></h3><p class="price">₹695</p></div>
+      </article>
+      <article class="card" data-cat="decor" data-price="1295">
+        <div class="im"><a href="product.html" aria-label="Sunflower Tufted Cushion" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/cushion-sunflower.jpg" alt="Cream cushion with tufted mustard sunflowers"><button class="qadd" data-name="Sunflower Tufted Cushion" data-price="1295" data-meta="Soft Furnishing" aria-label="Add Sunflower Tufted Cushion to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Sunflower Tufted Cushion</a></h3><p class="price">₹1,295</p></div>
+      </article>
+      <article class="card" data-cat="crockery under" data-price="645">
+        <div class="im"><a href="product.html" aria-label="Dice Salt &amp; Pepper" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/sp-dice.jpg" alt="Red and white dice salt and pepper shakers"><button class="qadd" data-name="Dice Salt &amp; Pepper" data-price="645" data-meta="Table Essentials" aria-label="Add Dice Salt &amp; Pepper to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Dice Salt &amp; Pepper</a></h3><p class="price">₹645</p></div>
+      </article>
+      <article class="card" data-cat="decor" data-price="3995">
+        <div class="im"><a href="product.html" aria-label="Racer Wall Clock" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/clock-race.jpg" alt="Black round wall clock with toy cars as hour markers"><button class="qadd" data-name="Racer Wall Clock" data-price="3995" data-meta="Wall Clocks" aria-label="Add Racer Wall Clock to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Racer Wall Clock</a></h3><p class="price">₹3,995</p></div>
+      </article>
+      <article class="card" data-cat="crockery under" data-price="695">
+        <div class="im"><a href="product.html" aria-label="Blue Vine Plate" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/plate-vine.jpg" alt="Cream plate with a ring of small blue flowers"><button class="qadd" data-name="Blue Vine Plate" data-price="695" data-meta="Everyday Plate" aria-label="Add Blue Vine Plate to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="info"><h3 class="name"><a href="product.html">Blue Vine Plate</a></h3><p class="price">₹695</p></div>
+      </article>
   </div>
-  <div class="slide">
-    <div class="hv hv-cards"><svg class="hv-wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 0H62C22 210 18 390 52 530S96 850 44 1000H0Z"/><path class="s" d="M74 0C34 210 30 390 64 530S108 850 56 1000"/></svg><div class="hv-stage">
-      <figure class="hv-card c1" style="--i:0"><img src="assets/gifting/floral.jpg" alt="Gold mesh festive hamper with ivory flowers"></figure>
-      <figure class="hv-card c2" style="--i:1"><img src="assets/gifting/woven.jpg" alt="Woven basket of festive gifts"></figure>
-      <figure class="hv-card c3" style="--i:2"><img src="assets/gifting/pink-frame.jpg" alt="Pink frame hamper with treats"></figure>
-      <p class="hv-quote" style="--i:3">Something for every kind of lovely.</p></div></div>
-    <div class="slide-in">
-      <p class="k">Find your festive favourite with Pretty Petals.</p>
-      <p class="h1">A Thoughtful<br>Gift.</p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="gifting.html">Shop gifting</a>
-        <a class="btn btn-outline" href="contact.html">Visit the store</a>
-      </div>
-    </div>
-  </div>
-  <div class="hero-bar">
-    <div class="perks-mini"><span><i></i><b>Delivery</b> across India</span><span><i></i><b>Cash on delivery</b> &amp; UPI</span><span><i></i><b>Gift wrapping</b> on request</span></div>
-    <div class="ctrl">
-      <div class="dashes" id="heroDashes"></div>
-      <button class="harr" id="heroPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="harr" id="heroNext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+
+<!-- 4 · PIECE OF THE WEEK -->
+<section class="piece" aria-labelledby="hPiece">
+  <div class="piece-m"><video muted loop playsinline preload="none" poster="assets/web/statement.jpg" data-src="assets/web/statement.mp4" data-inview aria-label="The wristwatch coffee table being shown in the store"></video></div>
+  <div class="piece-m"><img loading="lazy" src="assets/products/watch-dial.jpg" alt="Close view of the gear dial under the glass table top"></div>
+  <div class="piece-in">
+    <div><h2 id="hPiece">It’s a watch. It’s a coffee table.</h2>
+      <p class="lead">Our piece of the week. Gear-detailed dials under glass, with gold straps that curve down to form the legs.</p></div>
+    <div>
+      <div class="sets" role="group" aria-label="Choose a set" data-buy="#pieceAdd"><button aria-pressed="true" data-v="Nesting pair" data-price="24999">Nesting pair<span>₹24,999</span></button><button aria-pressed="false" data-v="Large table only" data-price="14999">Large only<span>₹14,999</span></button><button aria-pressed="false" data-v="Small table only" data-price="11999">Small only<span>₹11,999</span></button></div>
+      <button class="btn btn-solid full js-add" id="pieceAdd" data-name="Wristwatch Coffee Table" data-price="24999" data-meta="Nesting pair" data-img="assets/products/watch-table.jpg">Add to cart</button>
+      <a class="tlink" href="product.html"><span>Full details</span></a>
     </div>
   </div>
 </section>
 
-<!-- 4 · MARQUEE -->
-<div class="strip" aria-hidden="true"><div class="ticker-track"><span>Hand-painted crockery</span><span>Resin, poured by hand</span><span>Festive hampers now open</span><span>Gifts wrapped with a handwritten note</span><span>Visit us at CCC, Zirakpur</span><span>Hand-painted crockery</span><span>Resin, poured by hand</span><span>Festive hampers now open</span><span>Gifts wrapped with a handwritten note</span><span>Visit us at CCC, Zirakpur</span><span>Hand-painted crockery</span><span>Resin, poured by hand</span><span>Festive hampers now open</span><span>Gifts wrapped with a handwritten note</span><span>Visit us at CCC, Zirakpur</span><span>Hand-painted crockery</span><span>Resin, poured by hand</span><span>Festive hampers now open</span><span>Gifts wrapped with a handwritten note</span><span>Visit us at CCC, Zirakpur</span></div></div>
+<!-- 5 · WALK THE SHOP: pins sit on a 3:2 photo, so positions hold at every width -->
+<section class="shop on-dark" aria-labelledby="hShop">
+  <div class="shop-tx"><h2 class="h-section" id="hShop">Walk the shop</h2><p>This is our store in Zirakpur. Tap a dot to see what’s on the shelf.</p></div>
+  <div class="shop-view"><div class="shop-pic"><img loading="lazy" width="1800" height="1200" src="assets/store/aisle.jpg" alt="The main aisle of the Pretty Petals store, with shelves of decor on both sides">
+      <button class="pin" style="left:52%;top:78%" aria-label="Wristwatch Coffee Table Set" data-name="Wristwatch Coffee Table Set" data-price="₹24,999" data-img="assets/products/watch-table.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:47%;top:59%" aria-label="Watermelon Plate" data-name="Watermelon Plate" data-price="₹795" data-img="assets/products/plate-watermelon.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:75%;top:28.5%" aria-label="Rattan Heart Baskets" data-name="Rattan Heart Baskets" data-price="₹1,895" data-img="assets/products/basket-heart.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:57%;top:43%" aria-label="Cushions and throws" data-name="Cushions and throws" data-price="" data-img="assets/products/cushion-home.jpg" data-href="collection.html?c=decor"><i></i></button>
+      <button class="pin" style="left:28.5%;top:33%" aria-label="Wall clocks" data-name="Wall clocks" data-price="" data-img="assets/store/clock-wall.jpg" data-href="collection.html?c=decor"><i></i></button>
+      <button class="pin" style="left:91%;top:43.5%" aria-label="Mugs and jars" data-name="Mugs and jars" data-price="" data-img="assets/store/mugs.jpg" data-href="collection.html?c=drinkware"><i></i></button>
+  </div></div>
+</section>
 
-<!-- 5 · DISCOVER COLLECTIONS: four collections in a staggered editorial layout -->
-<section class="dc" id="collections">
-  <div class="wrap">
-    <div class="dc-head"><p class="kick">Seasonal spotlight</p><h2 class="h-section">Discover Collections</h2>
-      <p class="sub">From hand-painted plates and resin keepsakes to soft furnishings and gifts wrapped by hand, find the corner of the store that feels like yours.</p></div>
-    <div class="dc-grid">
-      <div class="dc-col">
-    <article class="dc-item dc-l">
-      <a class="dc-ph" href="collection.html?c=crockery" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/products/plate-cherie.jpg" alt="" style="object-position:50% 40%"></a>
-      <div class="dc-tx"><h3><a href="collection.html?c=crockery">Plates That Make a Tuesday Feel Planned</a></h3><p>Hand-painted crockery, platters and table pieces.</p><a class="dc-btn" href="collection.html?c=crockery" aria-label="Shop all crockery">Shop all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </article>
-    <article class="dc-item dc-l">
-      <a class="dc-ph" href="gifting.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/gifting/floral.jpg" alt="" style="object-position:50% 60%"></a>
-      <div class="dc-tx"><h3><a href="gifting.html">Gifts Wrapped by Hand</a></h3><p>Hampers and keepsakes, made to order for every occasion.</p><a class="dc-btn" href="gifting.html" aria-label="Shop all gifting">Shop all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </article>
-      </div>
-      <div class="dc-col">
-    <article class="dc-item dc-r">
-      <a class="dc-ph" href="product-custom.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/store/hero-resin.jpg" alt="" style="object-position:60% 50%"></a>
-      <div class="dc-tx"><h3><a href="product-custom.html">Resin, Poured to Keep</a></h3><p>Keepsakes, trays and clocks with your flowers, names and dates.</p><a class="dc-btn" href="product-custom.html" aria-label="Shop all resin art">Shop all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </article>
-    <article class="dc-item dc-r dc-low">
-      <a class="dc-ph" href="collection.html?c=decor" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/store/soft-furnishings.jpg" alt="" style="object-position:40% 50%"></a>
-      <div class="dc-tx"><h3><a href="collection.html?c=decor">Corners Worth Coming Home To</a></h3><p>Cushions, throws, baskets and statement pieces.</p><a class="dc-btn" href="collection.html?c=decor" aria-label="Shop all home decor">Shop all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </article>
-      </div>
+<!-- 6 · GIFTS: each occasion swaps the photo -->
+<section class="gifts" aria-labelledby="hGifts">
+  <div class="gifts-pic"><img class="on" loading="lazy" src="assets/gifting/floral.jpg" alt="Gold mesh hamper with ivory flowers"><img loading="lazy" src="assets/gifting/wooden.jpg" alt="Carved wooden gift box with tea and sugar jars"><img loading="lazy" src="assets/gifting/pink-frame.jpg" alt="Clear frame hamper with pink drapes"><img loading="lazy" src="assets/gifting/woven.jpg" alt="Woven basket packed with treats"></div>
+  <div class="gifts-tx">
+    <div><h2 class="h-section" id="hGifts">Who’s it for?</h2><p class="lead">Every gift is wrapped by hand in the store, with a handwritten note if you’d like one.</p></div>
+    <div class="occ">
+      <a class="on" href="gifting.html"><b>Festive hampers</b><span>Made to order for the season</span></a>
+      <a href="gifting.html"><b>Housewarming</b><span>For friends with a new key</span></a>
+      <a href="collection.html"><b>Birthdays</b><span>Bright, fun and easy to love</span></a>
+      <a href="gifting.html#corporate"><b>Corporate</b><span>Branded hampers for your team</span></a>
     </div>
-    <div class="dc-dots" aria-hidden="true"></div>
-    <div class="dc-end"><a class="btn btn-solid" href="collections.html">View all collections</a></div>
+    <div><a class="btn btn-solid" href="gifting.html">See all gifts</a></div>
   </div>
 </section>
 
-<!-- 6 · MADE FOR THEM, OR READY TO GO: featured gifts with filters (made to order vs ready-made) -->
-<section class="fg" id="gifts-your-way"><div class="wrap">
-  <div class="fg-head"><h2 class="h-section">Made for Them, or Ready to Go</h2>
-    <p class="sub">Some gifts are poured to order with a name, a date or a flower that matters. Others are already on our shelves, waiting to be wrapped.</p></div>
-  <div class="fg-bar"><div class="fg-tabs" role="group" aria-label="Filter gifts"><button class="tab" aria-pressed="true" data-fg="all">Popular</button><button class="tab" aria-pressed="false" data-fg="custom">Made to order</button><button class="tab" aria-pressed="false" data-fg="ready">Ready to gift</button><button class="tab" aria-pressed="false" data-fg="festive">Festive</button><button class="tab" aria-pressed="false" data-fg="under">Under ₹1,000</button></div><a class="fg-all" href="gifting.html">See all gifts</a></div>
-  <div class="fg-grid" id="fgGrid">
-      <article class="fg-card" data-cat="custom">
-        <a class="fg-im" href="product-custom.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/store/hero-resin.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product-custom.html">Custom Resin Keepsake</a></h3><p>Your flowers, names and dates, poured by hand.</p></div>
-          <a class="fg-buy" href="product-custom.html" aria-label="Shop Custom Resin Keepsake"><span>Shop now</span><i aria-hidden="true"></i><span>From ₹2,495</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready festive">
-        <a class="fg-im" href="gifting.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/gifting/floral.jpg" alt="" style="object-position:50% 60%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="gifting.html">The Floral Hamper</a></h3><p>Gold mesh box with flowers and treats.</p></div>
-          <a class="fg-buy" href="gifting.html" aria-label="Enquire about The Floral Hamper"><span>Enquire</span><i aria-hidden="true"></i><span>On request</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready under">
-        <a class="fg-im" href="product.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/products/plate-cherie.jpg" alt="" style="object-position:50% 40%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product.html">Ma Chérie Plate</a></h3><p>Hand-painted, stripes and cherries.</p></div>
-          <a class="fg-buy" href="product.html" aria-label="Shop Ma Chérie Plate"><span>Shop now</span><i aria-hidden="true"></i><span>₹695</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="custom">
-        <a class="fg-im" href="product-custom.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/store/sign.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product-custom.html">Custom Name Plate</a></h3><p>Your family name in resin and gold.</p></div>
-          <a class="fg-buy" href="product-custom.html" aria-label="Shop Custom Name Plate"><span>Shop now</span><i aria-hidden="true"></i><span>From ₹1,495</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready under">
-        <a class="fg-im" href="product.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product.html">Character Tumblers</a></h3><p>Bright, fun and easy to wrap.</p></div>
-          <a class="fg-buy" href="product.html" aria-label="Shop Character Tumblers"><span>Shop now</span><i aria-hidden="true"></i><span>₹899</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready festive">
-        <a class="fg-im" href="gifting.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/gifting/woven.jpg" alt="" style="object-position:50% 55%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="gifting.html">The Woven Gift Basket</a></h3><p>A woven basket of festive favourites.</p></div>
-          <a class="fg-buy" href="gifting.html" aria-label="Enquire about The Woven Gift Basket"><span>Enquire</span><i aria-hidden="true"></i><span>On request</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready under">
-        <a class="fg-im" href="product.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/products/sp-pineapple.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product.html">Pineapple Salt &amp; Pepper</a></h3><p>Our go-to housewarming gift.</p></div>
-          <a class="fg-buy" href="product.html" aria-label="Shop Pineapple Salt &amp; Pepper"><span>Shop now</span><i aria-hidden="true"></i><span>₹595</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="ready festive">
-        <a class="fg-im" href="gifting.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/gifting/pink-frame.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="gifting.html">The Pink Frame Hamper</a></h3><p>Treats in a keepsake frame box.</p></div>
-          <a class="fg-buy" href="gifting.html" aria-label="Enquire about The Pink Frame Hamper"><span>Enquire</span><i aria-hidden="true"></i><span>On request</span></a></div>
-      </article>
-      <article class="fg-card" data-cat="custom">
-        <a class="fg-im" href="product-custom.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/products/clock-race.jpg" alt="" style="object-position:50% 50%"></a>
-        <div class="fg-row"><div class="fg-tx"><h3><a href="product-custom.html">Custom Wall Clock</a></h3><p>A clock built around your theme.</p></div>
-          <a class="fg-buy" href="product-custom.html" aria-label="Shop Custom Wall Clock"><span>Shop now</span><i aria-hidden="true"></i><span>From ₹3,995</span></a></div>
-      </article>
+<!-- 7 · MAKE ONE: live preview; the name and palette carry over to the order page -->
+<section class="make" aria-labelledby="hMake">
+  <div class="make-in">
+    <header><h2 class="h-section" id="hMake">Put a name on it</h2><p class="lead">Resin keepsakes poured by hand with pressed flowers and gold leaf. Try yours here, then tell us the rest.</p></header>
+    <form class="make-form" id="make">
+      <div class="field" style="margin:0"><label for="mName">Name or text</label><input id="mName" maxlength="24" placeholder="Aanya &amp; Kabir" autocomplete="off"></div>
+      <div><span class="flabel">Colours <b id="mPal">Blush &amp; gold</b></span>
+        <div class="pal"><button type="button" aria-pressed="true" data-v="Blush &amp; gold" aria-label="Blush and gold" style="--c:linear-gradient(135deg,#F3D9DC,#DFA9B4)"></button><button type="button" aria-pressed="false" data-v="Ocean" aria-label="Ocean" style="--c:linear-gradient(135deg,#DCEEF2,#7FB4C8)"></button><button type="button" aria-pressed="false" data-v="Plum &amp; gold" aria-label="Plum and gold" style="--c:linear-gradient(135deg,#7A5060,#452A35)"></button><button type="button" aria-pressed="false" data-v="Pearl white" aria-label="Pearl white" style="--c:linear-gradient(135deg,#FFFFFF,#E6DDD2)"></button></div></div>
+      <div><a class="btn btn-solid" id="mGo" href="product-custom.html#build">Start this piece</a></div>
+      <p>From ₹2,495, ready in 7–10 days.</p>
+    </form>
+    <figure class="make-prev"><svg viewBox="0 0 400 420" role="img" aria-label="Preview of a round resin keepsake with your name" style="--a:#F3D9DC;--b:#DFA9B4;--t:#6B3F4B">
+        <defs>
+          <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D0A4"/><stop offset=".3" stop-color="#A9804A"/><stop offset=".55" stop-color="#EBD6AE"/><stop offset=".8" stop-color="#9A7340"/><stop offset="1" stop-color="#D9BB86"/></linearGradient>
+          <radialGradient id="rs" cx=".36" cy=".28" r=".85"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></radialGradient>
+          <filter id="mb" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".006 .017" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.05"/></filter>
+          <clipPath id="cl"><path d="M377.6 179.1Q376.3 190.0 377.8 200.9Q379.3 211.8 374.9 221.9Q370.6 232.0 369.3 242.9Q368.1 253.8 361.3 262.4Q354.6 271.1 351.6 281.8Q348.6 292.6 339.9 299.4Q331.2 306.2 325.5 315.7Q319.8 325.2 309.7 329.8Q299.6 334.3 291.7 342.0Q283.8 349.6 273.1 352.0Q262.4 354.4 252.9 360.2Q243.4 365.9 232.3 365.3Q221.2 364.7 210.6 367.6Q200.0 370.5 189.4 367.1Q178.9 363.8 167.7 365.0Q156.6 366.1 147.2 360.1Q137.8 354.1 127.1 351.7Q116.4 349.3 108.3 342.0Q100.1 334.7 90.0 330.2Q79.8 325.6 74.4 315.9Q68.9 306.1 60.1 299.4Q51.2 292.7 48.0 282.1Q44.8 271.5 38.1 262.7Q31.5 253.9 30.5 243.0Q29.4 232.0 24.7 221.9Q20.0 211.9 21.9 200.9Q23.7 190.0 22.5 179.1Q21.2 168.3 25.6 158.2Q30.0 148.1 30.3 136.9Q30.6 125.8 37.3 116.9Q43.9 108.1 47.7 97.8Q51.5 87.5 60.4 80.9Q69.4 74.3 74.8 64.5Q80.1 54.7 90.0 49.9Q100.0 45.1 107.9 37.4Q115.9 29.8 127.0 28.4Q138.2 27.0 147.5 20.9Q156.8 14.9 167.9 15.8Q179.0 16.8 189.5 13.5Q200.0 10.3 210.5 13.4Q221.1 16.4 232.2 15.2Q243.4 13.9 252.6 20.4Q261.8 27.0 272.8 28.7Q283.8 30.4 291.9 37.8Q300.0 45.2 310.1 49.7Q320.2 54.3 325.4 64.3Q330.5 74.4 339.8 80.7Q349.1 87.1 351.7 98.0Q354.3 109.0 361.9 117.4Q369.5 125.7 369.9 136.9Q370.3 148.0 374.6 158.1Q378.9 168.3 377.6 179.1Z" transform="translate(200 190) scale(.955) translate(-200 -190)"/></clipPath>
+        </defs>
+        <ellipse cx="200" cy="404" rx="116" ry="9" fill="#2A1820" opacity=".16"/>
+        <path d="M104 372c0-14 43-24 96-24s96 10 96 24v16c0 10-43 18-96 18s-96-8-96-18z" fill="url(#gd)"/><ellipse cx="200" cy="371" rx="92" ry="19" style="fill:var(--b)"/><ellipse cx="200" cy="369" rx="70" ry="11" style="fill:var(--a)" opacity=".7"/>
+        <path d="M377.6 179.1Q376.3 190.0 377.8 200.9Q379.3 211.8 374.9 221.9Q370.6 232.0 369.3 242.9Q368.1 253.8 361.3 262.4Q354.6 271.1 351.6 281.8Q348.6 292.6 339.9 299.4Q331.2 306.2 325.5 315.7Q319.8 325.2 309.7 329.8Q299.6 334.3 291.7 342.0Q283.8 349.6 273.1 352.0Q262.4 354.4 252.9 360.2Q243.4 365.9 232.3 365.3Q221.2 364.7 210.6 367.6Q200.0 370.5 189.4 367.1Q178.9 363.8 167.7 365.0Q156.6 366.1 147.2 360.1Q137.8 354.1 127.1 351.7Q116.4 349.3 108.3 342.0Q100.1 334.7 90.0 330.2Q79.8 325.6 74.4 315.9Q68.9 306.1 60.1 299.4Q51.2 292.7 48.0 282.1Q44.8 271.5 38.1 262.7Q31.5 253.9 30.5 243.0Q29.4 232.0 24.7 221.9Q20.0 211.9 21.9 200.9Q23.7 190.0 22.5 179.1Q21.2 168.3 25.6 158.2Q30.0 148.1 30.3 136.9Q30.6 125.8 37.3 116.9Q43.9 108.1 47.7 97.8Q51.5 87.5 60.4 80.9Q69.4 74.3 74.8 64.5Q80.1 54.7 90.0 49.9Q100.0 45.1 107.9 37.4Q115.9 29.8 127.0 28.4Q138.2 27.0 147.5 20.9Q156.8 14.9 167.9 15.8Q179.0 16.8 189.5 13.5Q200.0 10.3 210.5 13.4Q221.1 16.4 232.2 15.2Q243.4 13.9 252.6 20.4Q261.8 27.0 272.8 28.7Q283.8 30.4 291.9 37.8Q300.0 45.2 310.1 49.7Q320.2 54.3 325.4 64.3Q330.5 74.4 339.8 80.7Q349.1 87.1 351.7 98.0Q354.3 109.0 361.9 117.4Q369.5 125.7 369.9 136.9Q370.3 148.0 374.6 158.1Q378.9 168.3 377.6 179.1Z" fill="url(#gd)"/>
+        <g clip-path="url(#cl)"><rect x="20" y="10" width="360" height="360" fill="url(#rs)"/><rect x="20" y="10" width="360" height="360" filter="url(#mb)" opacity=".6"/>
+          <g fill="#C79A4E"><path d="M248.6 35.7l4.0 -2.8 2.4 4.0 -4.0 2.4z"/><path d="M245.0 299.1l3.5 -2.4 2.1 3.5 -3.5 2.1z"/><path d="M61.4 245.4l2.9 -2.1 1.8 2.9 -2.9 1.8z"/><path d="M71.0 285.8l4.6 -3.2 2.8 4.6 -4.6 2.8z"/><path d="M227.6 328.6l2.0 -1.4 1.2 2.0 -2.0 1.2z"/><path d="M54.9 132.4l1.6 -1.1 0.9 1.6 -1.6 0.9z"/><path d="M251.9 315.0l2.8 -2.0 1.7 2.8 -2.8 1.7z"/><path d="M308.7 253.8l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M183.6 311.4l4.5 -3.2 2.7 4.5 -4.5 2.7z"/><path d="M61.1 228.0l2.5 -1.7 1.5 2.5 -2.5 1.5z"/><path d="M85.0 271.7l2.2 -1.6 1.3 2.2 -2.2 1.3z"/><path d="M185.9 351.7l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M310.7 131.2l4.5 -3.1 2.7 4.5 -4.5 2.7z"/><path d="M124.7 326.6l2.4 -1.7 1.5 2.4 -2.4 1.5z"/><path d="M81.0 266.4l2.0 -1.4 1.2 2.0 -2.0 1.2z"/><path d="M337.6 268.1l2.1 -1.5 1.3 2.1 -2.1 1.3z"/><path d="M101.0 312.6l2.7 -1.9 1.6 2.7 -2.7 1.6z"/><path d="M84.3 160.0l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M268.1 303.8l3.4 -2.4 2.0 3.4 -3.4 2.0z"/><path d="M53.1 232.0l1.8 -1.3 1.1 1.8 -1.8 1.1z"/><path d="M149.0 308.7l2.1 -1.5 1.3 2.1 -2.1 1.3z"/><path d="M201.0 329.1l2.2 -1.6 1.3 2.2 -2.2 1.3z"/><path d="M202.9 313.4l3.3 -2.3 2.0 3.3 -3.3 2.0z"/><path d="M93.4 286.5l1.9 -1.3 1.2 1.9 -1.9 1.2z"/><path d="M118.9 282.2l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M158.2 54.8l4.3 -3.0 2.6 4.3 -4.3 2.6z"/><path d="M156.7 39.6l4.0 -2.8 2.4 4.0 -4.0 2.4z"/><path d="M273.6 81.7l2.0 -1.4 1.2 2.0 -2.0 1.2z"/><path d="M271.3 321.8l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M228.2 325.5l3.7 -2.6 2.2 3.7 -3.7 2.2z"/><path d="M347.6 233.7l1.3 -0.9 0.8 1.3 -1.3 0.8z"/><path d="M100.5 297.2l1.2 -0.9 0.7 1.2 -1.2 0.7z"/><path d="M74.2 287.8l2.0 -1.4 1.2 2.0 -2.0 1.2z"/><path d="M307.4 279.6l4.6 -3.2 2.8 4.6 -4.6 2.8z"/><path d="M122.1 289.6l3.1 -2.2 1.9 3.1 -3.1 1.9z"/><path d="M164.0 317.5l1.5 -1.0 0.9 1.5 -1.5 0.9z"/><path d="M214.4 345.6l1.4 -1.0 0.9 1.4 -1.4 0.9z"/><path d="M167.5 344.1l2.9 -2.0 1.7 2.9 -2.9 1.7z"/><path d="M143.8 40.3l3.4 -2.4 2.1 3.4 -3.4 2.1z"/><path d="M309.3 267.2l3.4 -2.4 2.0 3.4 -3.4 2.0z"/><path d="M312.5 100.4l4.2 -2.9 2.5 4.2 -4.2 2.5z"/><path d="M109.0 276.2l1.9 -1.3 1.1 1.9 -1.9 1.1z"/><path d="M125.9 287.5l3.6 -2.5 2.2 3.6 -3.6 2.2z"/><path d="M93.7 271.4l2.9 -2.0 1.7 2.9 -2.9 1.7z"/><path d="M97.6 91.4l3.9 -2.7 2.3 3.9 -3.9 2.3z"/><path d="M45.1 237.1l4.2 -2.9 2.5 4.2 -4.2 2.5z"/></g>
+          <g transform="translate(66 262) rotate(28) scale(1)" fill="#5F7A4E"><path d="M0 0C20 -3 40 -3 62 0" stroke="#5F7A4E" stroke-width="1.6" fill="none"/><ellipse cx="10" cy="-7" rx="8" ry="3" transform="rotate(-38 10 -7)"/><ellipse cx="10" cy="6" rx="8" ry="3" transform="rotate(38 10 6)"/><ellipse cx="20" cy="-7" rx="8" ry="3" transform="rotate(-38 20 -7)"/><ellipse cx="20" cy="6" rx="8" ry="3" transform="rotate(38 20 6)"/><ellipse cx="30" cy="-7" rx="8" ry="3" transform="rotate(-38 30 -7)"/><ellipse cx="30" cy="6" rx="8" ry="3" transform="rotate(38 30 6)"/><ellipse cx="40" cy="-7" rx="8" ry="3" transform="rotate(-38 40 -7)"/><ellipse cx="40" cy="6" rx="8" ry="3" transform="rotate(38 40 6)"/><ellipse cx="50" cy="-7" rx="8" ry="3" transform="rotate(-38 50 -7)"/><ellipse cx="50" cy="6" rx="8" ry="3" transform="rotate(38 50 6)"/></g><g transform="translate(336 258) rotate(150) scale(1)" fill="#5F7A4E"><path d="M0 0C20 -3 40 -3 62 0" stroke="#5F7A4E" stroke-width="1.6" fill="none"/><ellipse cx="10" cy="-7" rx="8" ry="3" transform="rotate(-38 10 -7)"/><ellipse cx="10" cy="6" rx="8" ry="3" transform="rotate(38 10 6)"/><ellipse cx="20" cy="-7" rx="8" ry="3" transform="rotate(-38 20 -7)"/><ellipse cx="20" cy="6" rx="8" ry="3" transform="rotate(38 20 6)"/><ellipse cx="30" cy="-7" rx="8" ry="3" transform="rotate(-38 30 -7)"/><ellipse cx="30" cy="6" rx="8" ry="3" transform="rotate(38 30 6)"/><ellipse cx="40" cy="-7" rx="8" ry="3" transform="rotate(-38 40 -7)"/><ellipse cx="40" cy="6" rx="8" ry="3" transform="rotate(38 40 6)"/><ellipse cx="50" cy="-7" rx="8" ry="3" transform="rotate(-38 50 -7)"/><ellipse cx="50" cy="6" rx="8" ry="3" transform="rotate(38 50 6)"/></g><g transform="translate(150 334) rotate(-14) scale(0.9)" fill="#5F7A4E"><path d="M0 0C20 -3 40 -3 62 0" stroke="#5F7A4E" stroke-width="1.6" fill="none"/><ellipse cx="10" cy="-7" rx="8" ry="3" transform="rotate(-38 10 -7)"/><ellipse cx="10" cy="6" rx="8" ry="3" transform="rotate(38 10 6)"/><ellipse cx="20" cy="-7" rx="8" ry="3" transform="rotate(-38 20 -7)"/><ellipse cx="20" cy="6" rx="8" ry="3" transform="rotate(38 20 6)"/><ellipse cx="30" cy="-7" rx="8" ry="3" transform="rotate(-38 30 -7)"/><ellipse cx="30" cy="6" rx="8" ry="3" transform="rotate(38 30 6)"/><ellipse cx="40" cy="-7" rx="8" ry="3" transform="rotate(-38 40 -7)"/><ellipse cx="40" cy="6" rx="8" ry="3" transform="rotate(38 40 6)"/><ellipse cx="50" cy="-7" rx="8" ry="3" transform="rotate(-38 50 -7)"/><ellipse cx="50" cy="6" rx="8" ry="3" transform="rotate(38 50 6)"/></g>
+          <g transform="translate(108 282) rotate(22)"><ellipse cx="21.1" rx="15.1" ry="5.8" fill="#F3EAD6" transform="rotate(-0.2)"/><ellipse cx="21.1" rx="14.5" ry="5.8" fill="#FFFDF6" transform="rotate(27.3)"/><ellipse cx="21.1" rx="14.9" ry="5.8" fill="#F3EAD6" transform="rotate(48.6)"/><ellipse cx="21.1" rx="15.0" ry="5.8" fill="#FFFDF6" transform="rotate(73.3)"/><ellipse cx="21.1" rx="13.7" ry="5.8" fill="#F3EAD6" transform="rotate(106.8)"/><ellipse cx="21.1" rx="14.6" ry="5.8" fill="#FFFDF6" transform="rotate(132.1)"/><ellipse cx="21.1" rx="14.8" ry="5.8" fill="#F3EAD6" transform="rotate(150.3)"/><ellipse cx="21.1" rx="12.9" ry="5.8" fill="#FFFDF6" transform="rotate(180.1)"/><ellipse cx="21.1" rx="12.9" ry="5.8" fill="#F3EAD6" transform="rotate(205.8)"/><ellipse cx="21.1" rx="14.3" ry="5.8" fill="#FFFDF6" transform="rotate(231.5)"/><ellipse cx="21.1" rx="14.1" ry="5.8" fill="#F3EAD6" transform="rotate(255.2)"/><ellipse cx="21.1" rx="13.4" ry="5.8" fill="#FFFDF6" transform="rotate(285.2)"/><ellipse cx="21.1" rx="13.2" ry="5.8" fill="#F3EAD6" transform="rotate(304.9)"/><ellipse cx="21.1" rx="15.1" ry="5.8" fill="#FFFDF6" transform="rotate(333.5)"/><circle r="9.2" fill="#E2A92F"/><circle r="5.1" fill="#6B4416" opacity=".55"/></g><g transform="translate(164 320) rotate(55)"><ellipse cx="18.0" rx="11.7" ry="4.9" fill="#F0B3C2" transform="rotate(-1.2)"/><ellipse cx="18.0" rx="12.8" ry="4.9" fill="#E58CA4" transform="rotate(28.2)"/><ellipse cx="18.0" rx="12.0" ry="4.9" fill="#F0B3C2" transform="rotate(59.4)"/><ellipse cx="18.0" rx="11.6" ry="4.9" fill="#E58CA4" transform="rotate(93.7)"/><ellipse cx="18.0" rx="12.3" ry="4.9" fill="#F0B3C2" transform="rotate(117.0)"/><ellipse cx="18.0" rx="12.1" ry="4.9" fill="#E58CA4" transform="rotate(151.0)"/><ellipse cx="18.0" rx="12.3" ry="4.9" fill="#F0B3C2" transform="rotate(176.8)"/><ellipse cx="18.0" rx="11.3" ry="4.9" fill="#E58CA4" transform="rotate(207.0)"/><ellipse cx="18.0" rx="11.2" ry="4.9" fill="#F0B3C2" transform="rotate(242.5)"/><ellipse cx="18.0" rx="12.4" ry="4.9" fill="#E58CA4" transform="rotate(266.1)"/><ellipse cx="18.0" rx="12.0" ry="4.9" fill="#F0B3C2" transform="rotate(299.0)"/><ellipse cx="18.0" rx="12.3" ry="4.9" fill="#E58CA4" transform="rotate(333.6)"/><circle r="7.8" fill="#EBC04B"/><circle r="4.3" fill="#6B4416" opacity=".55"/></g><g transform="translate(226 324) rotate(6)"><ellipse cx="19.2" rx="13.4" ry="5.3" fill="#9A6BAC" transform="rotate(2.9)"/><ellipse cx="19.2" rx="13.6" ry="5.3" fill="#7A4C8E" transform="rotate(24.6)"/><ellipse cx="19.2" rx="12.0" ry="5.3" fill="#9A6BAC" transform="rotate(47.3)"/><ellipse cx="19.2" rx="13.9" ry="5.3" fill="#7A4C8E" transform="rotate(73.2)"/><ellipse cx="19.2" rx="13.4" ry="5.3" fill="#9A6BAC" transform="rotate(97.3)"/><ellipse cx="19.2" rx="12.4" ry="5.3" fill="#7A4C8E" transform="rotate(118.9)"/><ellipse cx="19.2" rx="13.9" ry="5.3" fill="#9A6BAC" transform="rotate(145.0)"/><ellipse cx="19.2" rx="13.0" ry="5.3" fill="#7A4C8E" transform="rotate(168.0)"/><ellipse cx="19.2" rx="12.9" ry="5.3" fill="#9A6BAC" transform="rotate(193.6)"/><ellipse cx="19.2" rx="12.4" ry="5.3" fill="#7A4C8E" transform="rotate(215.1)"/><ellipse cx="19.2" rx="13.5" ry="5.3" fill="#9A6BAC" transform="rotate(236.7)"/><ellipse cx="19.2" rx="12.8" ry="5.3" fill="#7A4C8E" transform="rotate(265.0)"/><ellipse cx="19.2" rx="13.4" ry="5.3" fill="#9A6BAC" transform="rotate(288.6)"/><ellipse cx="19.2" rx="13.5" ry="5.3" fill="#7A4C8E" transform="rotate(310.7)"/><ellipse cx="19.2" rx="12.8" ry="5.3" fill="#9A6BAC" transform="rotate(339.6)"/><circle r="8.4" fill="#E8B93C"/><circle r="4.6" fill="#6B4416" opacity=".55"/></g><g transform="translate(286 288) rotate(7)"><ellipse cx="21.7" rx="13.6" ry="6.0" fill="#F8D978" transform="rotate(-0.2)"/><ellipse cx="21.7" rx="14.5" ry="6.0" fill="#F4C63F" transform="rotate(30.2)"/><ellipse cx="21.7" rx="14.3" ry="6.0" fill="#F8D978" transform="rotate(55.1)"/><ellipse cx="21.7" rx="15.0" ry="6.0" fill="#F4C63F" transform="rotate(85.0)"/><ellipse cx="21.7" rx="15.4" ry="6.0" fill="#F8D978" transform="rotate(107.3)"/><ellipse cx="21.7" rx="14.1" ry="6.0" fill="#F4C63F" transform="rotate(141.8)"/><ellipse cx="21.7" rx="13.9" ry="6.0" fill="#F8D978" transform="rotate(164.3)"/><ellipse cx="21.7" rx="13.5" ry="6.0" fill="#F4C63F" transform="rotate(196.7)"/><ellipse cx="21.7" rx="13.5" ry="6.0" fill="#F8D978" transform="rotate(223.9)"/><ellipse cx="21.7" rx="14.3" ry="6.0" fill="#F4C63F" transform="rotate(248.7)"/><ellipse cx="21.7" rx="14.9" ry="6.0" fill="#F8D978" transform="rotate(273.0)"/><ellipse cx="21.7" rx="15.6" ry="6.0" fill="#F4C63F" transform="rotate(303.8)"/><ellipse cx="21.7" rx="13.5" ry="6.0" fill="#F8D978" transform="rotate(331.0)"/><circle r="9.5" fill="#A8641E"/><circle r="5.3" fill="#6B4416" opacity=".55"/></g><g transform="translate(70 232) rotate(32)"><ellipse cx="10.5" rx="6.5" ry="2.9" fill="#B4CFE4" transform="rotate(1.5)"/><ellipse cx="10.5" rx="6.8" ry="2.9" fill="#8EB4D4" transform="rotate(35.4)"/><ellipse cx="10.5" rx="7.2" ry="2.9" fill="#B4CFE4" transform="rotate(74.8)"/><ellipse cx="10.5" rx="7.2" ry="2.9" fill="#8EB4D4" transform="rotate(107.0)"/><ellipse cx="10.5" rx="7.4" ry="2.9" fill="#B4CFE4" transform="rotate(147.7)"/><ellipse cx="10.5" rx="7.4" ry="2.9" fill="#8EB4D4" transform="rotate(177.0)"/><ellipse cx="10.5" rx="6.7" ry="2.9" fill="#B4CFE4" transform="rotate(212.1)"/><ellipse cx="10.5" rx="6.5" ry="2.9" fill="#8EB4D4" transform="rotate(248.1)"/><ellipse cx="10.5" rx="6.6" ry="2.9" fill="#B4CFE4" transform="rotate(291.5)"/><ellipse cx="10.5" rx="7.3" ry="2.9" fill="#8EB4D4" transform="rotate(325.7)"/><circle r="4.6" fill="#F0D37A"/><circle r="2.5" fill="#6B4416" opacity=".55"/></g><g transform="translate(327 240) rotate(17)"><ellipse cx="11.2" rx="7.6" ry="3.1" fill="#F3EAD6" transform="rotate(-3.9)"/><ellipse cx="11.2" rx="8.1" ry="3.1" fill="#FFFDF6" transform="rotate(33.9)"/><ellipse cx="11.2" rx="7.8" ry="3.1" fill="#F3EAD6" transform="rotate(74.2)"/><ellipse cx="11.2" rx="7.8" ry="3.1" fill="#FFFDF6" transform="rotate(110.4)"/><ellipse cx="11.2" rx="7.4" ry="3.1" fill="#F3EAD6" transform="rotate(142.2)"/><ellipse cx="11.2" rx="8.0" ry="3.1" fill="#FFFDF6" transform="rotate(181.2)"/><ellipse cx="11.2" rx="6.9" ry="3.1" fill="#F3EAD6" transform="rotate(214.3)"/><ellipse cx="11.2" rx="8.0" ry="3.1" fill="#FFFDF6" transform="rotate(248.4)"/><ellipse cx="11.2" rx="7.4" ry="3.1" fill="#F3EAD6" transform="rotate(291.0)"/><ellipse cx="11.2" rx="7.8" ry="3.1" fill="#FFFDF6" transform="rotate(327.5)"/><circle r="4.9" fill="#E2A92F"/><circle r="2.7" fill="#6B4416" opacity=".55"/></g>
+        </g>
+        <path d="M66 120C86 72 128 40 178 32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+        <text class="resin-name" x="200" y="196" font-size="78" style="fill:var(--t)">Your name</text>
+      </svg><figcaption>A sketch. We send a real design preview before we pour.</figcaption></figure>
   </div>
-  <div class="fg-end"><a class="btn btn-solid" href="gifting.html">See all gifts</a></div>
-</div></section>
+  <div class="make-pic"><img loading="lazy" src="assets/store/hero-resin.jpg" alt="Handmade resin keepsakes with pressed flowers and gold leaf on a shelf"></div>
+</section>
 
-<!-- 7 · MOST POPULAR: three favourites, each with a short note on why people love it. SAMPLE NOTES: confirm with the store. -->
-<section class="section pop" id="bestsellers"><div class="wrap">
-  <div class="pop-head"><p class="kick">Most popular</p><h2 class="h-section">The Pieces Everyone Asks About</h2>
-    <p class="sub">The pieces our customers pick up, share and keep coming back for, with a few words on why each one is so loved.</p></div>
-  <article class="pop-row">
-    <div class="pop-media"><img class="pop-a" loading="lazy" src="assets/products/watch-table.jpg" alt="Pair of gold wristwatch-shaped nesting coffee tables"><img class="pop-b" loading="lazy" src="assets/products/watch-dial.jpg" alt="Close-up of the gear-detailed dial"></div>
-    <div class="pop-tx"><p class="pop-why">Trending on Instagram</p><h3><a href="product.html">Wristwatch Coffee Table Set</a></h3><p class="pop-note">Our most-watched reel. People come in just to see the gear dials up close, and most can’t believe they’re tables.</p><p class="pop-price">₹24,999</p>
-      <div class="pop-cta"><button class="btn btn-solid js-add" data-name="Wristwatch Coffee Table Set" data-price="24999" data-img="assets/products/watch-table.jpg" data-meta="Nesting pair">Add to cart</button><a class="tlink" href="product.html"><span>View piece</span></a></div></div>
-  </article>
-  <article class="pop-row rev">
-    <div class="pop-media"><img class="pop-a" loading="lazy" src="assets/products/plate-cherie.jpg" alt="Pink striped plate with cherries and the words Ma Chérie"><img class="pop-b" loading="lazy" src="assets/products/plate-blossom.jpg" alt="Cream plate scattered with pink flowers"></div>
-    <div class="pop-tx"><p class="pop-why">Bestseller in store</p><h3><a href="product.html">Ma Chérie Plate</a></h3><p class="pop-note">The first thing people pick up when they walk in. Hardly anyone leaves with just one.</p><p class="pop-price">₹695</p>
-      <div class="pop-cta"><button class="btn btn-solid js-add" data-name="Ma Chérie Plate" data-price="695" data-img="assets/products/plate-cherie.jpg" data-meta="Everyday Plate">Add to cart</button><a class="tlink" href="product.html"><span>View piece</span></a></div></div>
-  </article>
-  <article class="pop-row">
-    <div class="pop-media"><img class="pop-a" loading="lazy" src="assets/products/sp-pineapple.jpg" alt="Pair of ceramic pineapple salt and pepper shakers"><img class="pop-b" loading="lazy" src="assets/products/sp-set.jpg" alt="A row of ceramic salt and pepper sets"></div>
-    <div class="pop-tx"><p class="pop-why">Most gifted</p><h3><a href="product.html">Pineapple Salt &amp; Pepper</a></h3><p class="pop-note">Small, cheerful and easy to wrap. Our go-to housewarming gift.</p><p class="pop-price">₹595</p>
-      <div class="pop-cta"><button class="btn btn-solid js-add" data-name="Pineapple Salt &amp; Pepper" data-price="595" data-img="assets/products/sp-pineapple.jpg" data-meta="Set of two">Add to cart</button><a class="tlink" href="product.html"><span>View piece</span></a></div></div>
-  </article>
-  <div class="pop-more">
-    <div class="lay-row"><h3 class="lay-title">Also loved</h3><a class="vall" href="collection.html">View all bestsellers</a></div>
-    <div class="pop-mini"><a href="product.html"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt=""><b>Character Tumblers</b><span>₹899</span></a><a href="product.html"><img loading="lazy" src="assets/products/sp-dice.jpg" alt=""><b>Dice Salt &amp; Pepper</b><span>₹645</span></a><a href="product.html"><img loading="lazy" src="assets/products/cushion-sunflower.jpg" alt=""><b>Sunflower Tufted Cushion</b><span>₹1,295</span></a><a href="product.html"><img loading="lazy" src="assets/products/basket-heart.jpg" alt=""><b>Rattan Heart Baskets</b><span>₹1,895</span></a></div>
-  </div>
-</div></section>
-
-<!-- 8 · SHOP THE STORE (hotspots) -->
-<section class="section"><div class="wrap look-head"><p class="kick">In store this week</p><h2 class="h-section">Shop the Shelf</h2><p class="sub">Straight from our shelves at CCC, Zirakpur, photographed just as you would find them in the store. Tap a pin to see the piece up close.</p></div>
-<div class="wrap look">
-  <div class="look-img"><img loading="lazy" src="assets/store/displays.jpg" alt="Lit glass shelves of heart baskets, resin plates and mugs in the Pretty Petals store">
-    <button class="pin" style="left:22%;top:12%" data-pin="0" aria-label="Rattan Heart Baskets"><i></i></button><button class="pin" style="left:33%;top:64%" data-pin="1" aria-label="Floral Resin Trays"><i></i></button><button class="pin" style="left:73%;top:62%" data-pin="2" aria-label="Ma Chérie Plate"><i></i></button><button class="pin" style="left:24%;top:42%" data-pin="3" aria-label="Faith Keepsake Stand"><i></i></button><button class="pin" style="left:84%;top:40%" data-pin="4" aria-label="Pineapple Salt &amp; Pepper"><i></i></button><button class="pin" style="left:62%;top:28%" data-pin="5" aria-label="Character Tumblers"><i></i></button>
-    <span class="look-tag">Shop the Shelf · 6 products</span></div>
-  <div class="look-copy">
-    <ul class="look-list"><li><a href="product.html" data-pin="0"><img src="assets/products/basket-heart.jpg" alt=""><span><small>Storage &amp; Styling</small><b>Rattan Heart Baskets</b><em>₹1,895</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="product.html" data-pin="1"><img src="assets/products/resin-trays.jpg" alt=""><span><small>Resin Art</small><b>Floral Resin Trays</b><em>₹1,995</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="product.html" data-pin="2"><img src="assets/products/plate-cherie.jpg" alt=""><span><small>Everyday Plate</small><b>Ma Chérie Plate</b><em>₹695</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="product.html" data-pin="3"><img src="assets/products/resin-faith.jpg" alt=""><span><small>Resin Art</small><b>Faith Keepsake Stand</b><em>₹2,495</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="product.html" data-pin="4"><img src="assets/products/sp-pineapple.jpg" alt=""><span><small>Table Essentials</small><b>Pineapple Salt &amp; Pepper</b><em>₹595</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="product.html" data-pin="5"><img src="assets/products/tumbler-set.jpg" alt=""><span><small>Drinkware</small><b>Character Tumblers</b><em>₹899</em></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ul></div>
-</div></section>
-
-<!-- 10 · ITEM OF THE DAY -->
-<section class="section" id="spotlight"><div class="wrap">
-  <div class="sec-row"><div><h2 class="h-section">Piece of the Week</h2><p class="sub">One statement piece, picked by the store each week. The kind of thing people stop to photograph, and the first to sell out once it is gone.</p></div></div>
-  <div class="iotd">
-    <div class="iotd-a"><img loading="lazy" src="assets/products/watch-dial.jpg" alt="Close-up of the gear-detailed dial"></div>
-    <div class="iotd-b"><video id="spotVid" muted loop playsinline preload="metadata" poster="assets/video/statement.jpg" src="assets/video/statement.mp4" aria-label="Video of the wristwatch coffee tables in the store"></video></div>
-    <div class="iotd-info"><p class="lab">Statement Furniture</p><h3>Wristwatch Coffee Table Set</h3><p class="iotd-price">₹24,999</p><p class="pdp-fine">Inclusive of all taxes. <a href="policy.html">Delivery</a> calculated at checkout.</p>
-      <div class="field"><label for="iotdSet">Choose a set</label><select id="iotdSet"><option>Nesting pair · ₹24,999</option><option>Large table only · ₹14,999</option><option>Small table only · ₹11,999</option></select></div>
-      <button class="btn btn-solid js-add" data-name="Wristwatch Coffee Table Set" data-price="24999" data-img="assets/products/watch-table.jpg" data-meta="Nesting pair">Add to cart</button>
-      <a class="iotd-more" href="product.html">View full details</a></div>
-  </div>
-</div></section>
-
-<!-- 11 · THE GIFT COLLECTION: shop gifts by occasion -->
-<section class="section gcol"><div class="wrap">
-  <div class="gcol-head"><h2 class="h-section">Gifts They’ll Keep</h2><p class="sub">Shop by occasion, from festive hampers to housewarming and birthday finds. Every gift can be wrapped by hand with a handwritten note.</p></div>
-  <div class="gc-grid">
-    <a class="gc-tile" href="collection.html?c=festive"><div class="gc-im"><img loading="lazy" src="assets/gifting/floral.jpg" alt="Gold mesh festive hamper with ivory flowers" style="object-position:50% 60%"></div><h3>Festive Hampers</h3><p>Made to order for the season</p><span class="lay-btn">Shop gifts</span></a>
-    <a class="gc-tile" href="gifting.html"><div class="gc-im"><img loading="lazy" src="assets/products/cushion-home.jpg" alt="Cushion embroidered with a home message"></div><h3>Housewarming</h3><p>For the friends with a new key</p><span class="lay-btn">Shop gifts</span></a>
-    <a class="gc-tile" href="gifting.html"><div class="gc-im"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt="Row of colourful character tumblers"></div><h3>Birthdays</h3><p>Bright, fun and easy to love</p><span class="lay-btn">Shop gifts</span></a>
-    <a class="gc-tile" href="gifting.html#corporate"><div class="gc-im"><img loading="lazy" src="assets/gifting/wooden.jpg" alt="Carved wooden gift box with jars and candles"></div><h3>Corporate Gifting</h3><p>Branded hampers for your team</p><span class="lay-btn">Shop gifts</span></a>
-  </div>
-  <div class="gcol-end"><a class="btn btn-solid" href="gifting.html">Explore all gifts</a></div>
-</div></section>
-
-<!-- 13 · TESTIMONIALS: SAMPLE COPY. Replace with real customer reviews before launch. -->
-<!-- SAMPLE REVIEWS: replace with real customer reviews before launch -->
-<section class="reviews" style="padding:var(--sp) 0">
-  <div class="wrap">
-    <div class="sec-row">
-      <h2 class="h-section">What Our Customers Are Saying</h2>
-      <div class="sarrs"><button class="sarr" data-scroll="rrow" data-dir="-1" aria-label="Previous reviews"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr" data-scroll="rrow" data-dir="1" aria-label="Next reviews"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-    <div class="rgrid rrow" id="rrow" data-autoplay>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"I came in for one plate and left with a full set. Every guest now asks where they are from."</p><p class="who">Sample review · <a href="product.html">Ma Chérie Plate</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"The resin keepsake I ordered for my parents was beautiful. They have given it pride of place at home."</p><p class="who">Sample review · <a href="product.html">Custom Resin Keepsake</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"That sunflower cushion and throw made my sofa look brand new. This is my go-to shop for gifts now."</p><p class="who">Sample review · <a href="product.html">Sunflower Tufted Cushion</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"The festive hamper was so well put together. My whole office wanted to know where it came from."</p><p class="who">Sample review · <a href="product.html">The Floral Hamper</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"The wristwatch tables are even better in person. Delivery was careful and on time."</p><p class="who">Sample review · <a href="product.html">Wristwatch Coffee Table Set</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"Bought the dice salt and pepper on a whim and they make me smile every single morning."</p><p class="who">Sample review · <a href="product.html">Dice Salt &amp; Pepper</a></p></article>
-      <article class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="q">"They helped me choose colours over WhatsApp and the clock came out exactly how I imagined."</p><p class="who">Sample review · <a href="product.html">Racer Wall Clock</a></p></article>
-    </div>
-    <div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+<!-- 8 · STORY -->
+<section class="story on-dark" style="margin-top:0" aria-labelledby="hStory">
+  <div class="story-v"><video muted loop playsinline preload="none" poster="assets/web/story.jpg" data-src="assets/web/story-loop.mp4" data-inview aria-label="Bisman telling the Pretty Petals story from a hanging chair in the store"></video>
+    <button class="btn btn-light play-link" data-video="assets/web/story.mp4">Watch with sound</button></div>
+  <div class="story-tx">
+    <h2 id="hStory">“Everyone said I’d quit in two months.”</h2>
+    <div class="body"><p>Pretty Petals began in 2021, when Bisman was 19 and pouring raw resin kits in her bedroom. The first pieces were messy and far from perfect.</p>
+      <p>Five years on she has her own studio, workshop and showroom in Zirakpur, and still preserves wedding garlands and the milestones people can’t bear to lose.</p>
+      <div class="btn-row"><a class="btn btn-outline" href="about.html">Read our story</a></div></div>
   </div>
 </section>
 
-<!-- 12 · OUR STORY: the founder reel beside her story (words from @prettypetals.home, Ep 01: The Origin). Swap the video for the original file when the client sends it. -->
-<section class="story-band" id="story"><div class="wrap story-head"><h2 class="h-section">“Everyone Said I’d Quit in Two Months.”</h2><p class="sub">Five years, one bedroom resin kit and a lot of sleepless nights later, this is how Pretty Petals found its home in Zirakpur.</p></div>
-<div class="wrap story">
-  <div class="story-vid"><video src="assets/video/story.mp4" muted loop playsinline preload="metadata" data-inview aria-label="Pretty Petals founder story reel"></video>
-    <button class="story-play play-link" data-video="assets/video/story.mp4" aria-label="Watch our story with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Watch with sound</button></div>
-  <div class="story-tx"><p>Pretty Petals began in 2021, when Bisman was 19 and pouring raw resin kits in her bedroom. The first pieces were messy and far from perfect, but the curiosity never faded.</p>
-    <p>Five years of late nights later, she preserves wedding garlands, invitation frames and the milestones people can’t bear to lose. What everyone called a passing phase now has a permanent home: our own studio, workshop and showroom at CCC, Zirakpur.</p>
-    <p class="story-sign">Bisman, founder</p>
-    <div class="hero-cta"><a class="btn btn-light" href="about.html">Read our story</a><a class="btn btn-outline" href="contact.html">Visit the studio</a></div></div>
-</div></section>
-
-<!-- 14 · PETAL NOTES (journal) -->
-<!-- <section class="section" id="notes">
-  <div class="wrap">
-    <div class="sec-row">
-      <h2 class="h-section">Petal Notes</h2>
-      <div class="sec-end"><div class="sarrs"><button class="sarr" data-scroll="jrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr" data-scroll="jrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><a class="vall" href="blog.html">View all</a></div>
-    </div>
-    <div class="crow jrow" id="jrow">
-      <a class="jcard" href="article.html"><div class="ji"><img loading="lazy" src="assets/stock/note-sofa.jpg" alt="Grey sofa styled with teal and patterned cushions"></div><span class="tag">Styling</span><b>How to make a plain sofa look expensive</b><span class="by">By Pretty Petals</span></a>
-      <a class="jcard" href="article.html"><div class="ji"><img loading="lazy" src="assets/stock/note-table.jpg" alt="Dinner table laid with plates and glasses"></div><span class="tag">Table</span><b>Mixing plates without the mess</b><span class="by">By Pretty Petals</span></a>
-      <a class="jcard" href="article.html"><div class="ji"><img loading="lazy" src="assets/stock/note-resin.jpg" alt="Dark swirls of poured resin in blue and coral"></div><span class="tag">Resin Care</span><b>Keeping resin pieces looking new</b><span class="by">By Pretty Petals</span></a>
-      <a class="jcard" href="article.html"><div class="ji"><img loading="lazy" src="assets/gifting/wooden.jpg" style="object-position:50% 90%" alt="Wooden cutwork gift box with tea and sugar canisters"></div><span class="tag">Gifting</span><b>Housewarming gifts people actually use</b><span class="by">By Pretty Petals</span></a>
-    </div>
-  </div>
-</section> -->
-
-<!-- 15 · INSTAGRAM REELS: centred coverflow, active reel plays, linked product below -->
-<section class="reels-band" id="videos">
-  <div class="wrap reels-head"><p class="kick">Seen on Instagram</p><h2 class="h-section">Straight From Our Reels</h2></div>
-  <div class="reels" id="reels" style="--i:2">
-    <div class="reels-track">
-      <figure class="reel" data-i="0"><video muted loop playsinline preload="metadata" poster="assets/video/plates.jpg" src="assets/video/plates.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-      <figure class="reel" data-i="1"><video muted loop playsinline preload="metadata" poster="assets/video/table.jpg" src="assets/video/table.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-      <figure class="reel" data-i="2"><video muted loop playsinline preload="metadata" poster="assets/video/statement.jpg" src="assets/video/statement.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-      <figure class="reel" data-i="3"><video muted loop playsinline preload="metadata" poster="assets/video/sofa.jpg" src="assets/video/sofa.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-      <figure class="reel" data-i="4"><video muted loop playsinline preload="metadata" poster="assets/video/tumblers.jpg" src="assets/video/tumblers.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-      <figure class="reel" data-i="5"><video muted loop playsinline preload="metadata" poster="assets/video/shell.jpg" src="assets/video/shell.mp4"></video>
-        <span class="reel-ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>@prettypetals.home</b></span>
-        <button class="reel-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button></figure>
-    </div>
-    <button class="reels-arr l" data-reel="-1" aria-label="Previous reel"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-    <button class="reels-arr r" data-reel="1" aria-label="Next reel"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-  </div>
-  <div class="reels-prods">
-      <a class="reel-prod on" data-i="0" href="product.html"><img src="assets/products/plate-cherie.jpg" alt=""><span><small>Everyday Plate</small><b>Ma Chérie Plate</b><em>₹695</em></span><button class="btn btn-solid js-add" data-name="Ma Chérie Plate" data-price="695" data-img="assets/products/plate-cherie.jpg" data-meta="Everyday Plate">Add</button></a>
-      <a class="reel-prod" data-i="1" href="product.html"><img src="assets/products/sp-dice.jpg" alt=""><span><small>Table Essentials</small><b>Dice Salt &amp; Pepper</b><em>₹645</em></span><button class="btn btn-solid js-add" data-name="Dice Salt &amp; Pepper" data-price="645" data-img="assets/products/sp-dice.jpg" data-meta="Table Essentials">Add</button></a>
-      <a class="reel-prod" data-i="2" href="product.html"><img src="assets/products/watch-table.jpg" alt=""><span><small>Statement Furniture</small><b>Wristwatch Coffee Table Set</b><em>₹24,999</em></span><button class="btn btn-solid js-add" data-name="Wristwatch Coffee Table Set" data-price="24999" data-img="assets/products/watch-table.jpg" data-meta="Statement Furniture">Add</button></a>
-      <a class="reel-prod" data-i="3" href="product.html"><img src="assets/products/cushion-sunflower.jpg" alt=""><span><small>Soft Furnishing</small><b>Sunflower Tufted Cushion</b><em>₹1,295</em></span><button class="btn btn-solid js-add" data-name="Sunflower Tufted Cushion" data-price="1295" data-img="assets/products/cushion-sunflower.jpg" data-meta="Soft Furnishing">Add</button></a>
-      <a class="reel-prod" data-i="4" href="product.html"><img src="assets/products/tumbler-set.jpg" alt=""><span><small>Drinkware</small><b>Character Tumblers</b><em>₹899</em></span><button class="btn btn-solid js-add" data-name="Character Tumblers" data-price="899" data-img="assets/products/tumbler-set.jpg" data-meta="Drinkware">Add</button></a>
-      <a class="reel-prod" data-i="5" href="product.html"><img src="assets/products/shell-set.jpg" alt=""><span><small>Travel</small><b>Seashell Luggage Set</b><em>₹7,499</em></span><button class="btn btn-solid js-add" data-name="Seashell Luggage Set" data-price="7499" data-img="assets/products/shell-set.jpg" data-meta="Travel">Add</button></a>
-  </div>
-  <div class="reels-follow"><a class="btn btn-light" href="https://www.instagram.com/prettypetals.home" target="_blank" rel="noopener">Follow @prettypetals.home</a></div>
+<!-- 9 · VISIT -->
+<section class="visit" aria-labelledby="hVisit">
+  <img loading="lazy" src="assets/store/store-floor.jpg" alt="Lit shelves, woven lamps and a hanging macrame chair inside the store">
+  <div class="visit-tx"><h2 class="h-section" id="hVisit">Come see it in person</h2><p class="lead">Chandigarh City Centre (CCC), VIP Road, Zirakpur. Not everything makes it online.</p>
+    <div class="btn-row"><a class="btn btn-solid" href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener">Get directions</a><a class="btn btn-outline" href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Message us</a></div></div>
 </section>
+</main>
 
-<!-- 16 · WALL OF THINGS: brand statement framed by drifting rows of product and store photos -->
-<section class="wall" aria-labelledby="wallTitle">
-  <div class="wall-row" aria-hidden="true"><div class="wall-track"><img loading="lazy" src="assets/products/plate-cherie.jpg" alt="" style="--y:0px"><img loading="lazy" src="assets/products/resin-faith.jpg" alt="" style="--y:15px"><img loading="lazy" src="assets/store/clock-wall.jpg" alt="" style="--y:25px"><img loading="lazy" src="assets/products/cushion-sunflower.jpg" alt="" style="--y:25px"><img loading="lazy" src="assets/products/sp-pineapple.jpg" alt="" style="--y:16px"><img loading="lazy" src="assets/gifting/floral.jpg" alt="" style="--y:1px"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt="" style="--y:-14px"><img loading="lazy" src="assets/products/watch-dial.jpg" alt="" style="--y:-24px"><img loading="lazy" src="assets/products/plate-lemon.jpg" alt="" style="--y:-25px"><img loading="lazy" src="assets/store/soft-furnishings.jpg" alt="" style="--y:-17px"><img loading="lazy" src="assets/products/basket-heart.jpg" alt="" style="--y:-2px"><img loading="lazy" src="assets/products/sp-dice.jpg" alt="" style="--y:13px"><img loading="lazy" src="assets/gifting/wooden.jpg" alt="" style="--y:24px"><img loading="lazy" src="assets/products/plate-watermelon.jpg" alt="" style="--y:25px"><img loading="lazy" src="assets/products/plate-cherie.jpg" alt="" style="--y:0px"><img loading="lazy" src="assets/products/resin-faith.jpg" alt="" style="--y:15px"><img loading="lazy" src="assets/store/clock-wall.jpg" alt="" style="--y:25px"><img loading="lazy" src="assets/products/cushion-sunflower.jpg" alt="" style="--y:25px"><img loading="lazy" src="assets/products/sp-pineapple.jpg" alt="" style="--y:16px"><img loading="lazy" src="assets/gifting/floral.jpg" alt="" style="--y:1px"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt="" style="--y:-14px"><img loading="lazy" src="assets/products/watch-dial.jpg" alt="" style="--y:-24px"><img loading="lazy" src="assets/products/plate-lemon.jpg" alt="" style="--y:-25px"><img loading="lazy" src="assets/store/soft-furnishings.jpg" alt="" style="--y:-17px"><img loading="lazy" src="assets/products/basket-heart.jpg" alt="" style="--y:-2px"><img loading="lazy" src="assets/products/sp-dice.jpg" alt="" style="--y:13px"><img loading="lazy" src="assets/gifting/wooden.jpg" alt="" style="--y:24px"><img loading="lazy" src="assets/products/plate-watermelon.jpg" alt="" style="--y:25px"></div></div>
-  <div class="wall-copy"><img class="wall-mark" src="assets/favicon/icon-192.png" alt="" width="40" height="40">
-    <h2 class="h-section" id="wallTitle">Pretty things for<br>your pretty home.</h2>
-    <p>Plates, resin, cushions, clocks and a hundred little surprises, all under one roof at CCC, Zirakpur.</p>
-    <a class="btn btn-solid" href="contact.html">Visit the store</a></div>
-  <div class="wall-row rev" aria-hidden="true"><div class="wall-track"><img loading="lazy" src="assets/products/resin-trays.jpg" alt="" style="--y:26px"><img loading="lazy" src="assets/products/plate-blossom.jpg" alt="" style="--y:21px"><img loading="lazy" src="assets/store/displays.jpg" alt="" style="--y:8px"><img loading="lazy" src="assets/products/throw-sunflower.jpg" alt="" style="--y:-8px"><img loading="lazy" src="assets/products/sp-egg.jpg" alt="" style="--y:-21px"><img loading="lazy" src="assets/gifting/pink-frame.jpg" alt="" style="--y:-26px"><img loading="lazy" src="assets/products/clock-race.jpg" alt="" style="--y:-21px"><img loading="lazy" src="assets/products/plate-vine.jpg" alt="" style="--y:-9px"><img loading="lazy" src="assets/products/shell-set.jpg" alt="" style="--y:7px"><img loading="lazy" src="assets/store/sign.jpg" alt="" style="--y:20px"><img loading="lazy" src="assets/products/sp-pear.jpg" alt="" style="--y:26px"><img loading="lazy" src="assets/gifting/woven.jpg" alt="" style="--y:22px"><img loading="lazy" src="assets/products/tumbler-blue.jpg" alt="" style="--y:10px"><img loading="lazy" src="assets/products/cushion-home.jpg" alt="" style="--y:-6px"><img loading="lazy" src="assets/products/resin-trays.jpg" alt="" style="--y:26px"><img loading="lazy" src="assets/products/plate-blossom.jpg" alt="" style="--y:21px"><img loading="lazy" src="assets/store/displays.jpg" alt="" style="--y:8px"><img loading="lazy" src="assets/products/throw-sunflower.jpg" alt="" style="--y:-8px"><img loading="lazy" src="assets/products/sp-egg.jpg" alt="" style="--y:-21px"><img loading="lazy" src="assets/gifting/pink-frame.jpg" alt="" style="--y:-26px"><img loading="lazy" src="assets/products/clock-race.jpg" alt="" style="--y:-21px"><img loading="lazy" src="assets/products/plate-vine.jpg" alt="" style="--y:-9px"><img loading="lazy" src="assets/products/shell-set.jpg" alt="" style="--y:7px"><img loading="lazy" src="assets/store/sign.jpg" alt="" style="--y:20px"><img loading="lazy" src="assets/products/sp-pear.jpg" alt="" style="--y:26px"><img loading="lazy" src="assets/gifting/woven.jpg" alt="" style="--y:22px"><img loading="lazy" src="assets/products/tumbler-blue.jpg" alt="" style="--y:10px"><img loading="lazy" src="assets/products/cushion-home.jpg" alt="" style="--y:-6px"></div></div>
-</section>
-
-<!-- 17 · PERKS -->
-<!-- PERKS (hidden for now; uncomment to bring back)
-<section class="band perks-band">
-  <div class="wrap perks">
-    <div class="perk">
-      <svg class="pi pi-solid" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.3a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z"/></svg>
-      <h3>Come Say Hello</h3>
-      <p>Resin art, crockery, decor and gifts under one roof at CCC, Zirakpur.</p>
-      <a class="tlink" href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener"><span>Get directions</span></a>
-    </div>
-    <div class="perk">
-      <svg class="pi pi-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.3 4.3 6.5 7.6 6.5 11.7a6.5 6.5 0 0 1-13 0c0-4.1 3.2-7.4 6.5-11.7Z"/></svg>
-      <h3>Made to Order</h3>
-      <p>Custom resin keepsakes that turn a memory, a prayer or a name into something to hold on to.</p>
-      <a class="tlink" href="product-custom.html"><span>Start a custom piece</span></a>
-    </div>
-    <div class="perk">
-      <svg class="pi pi-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15A1.5 1.5 0 0 1 21 5.5v10a1.5 1.5 0 0 1-1.5 1.5H9.5L4.6 21a.4.4 0 0 1-.6-.3V5.5A1.5 1.5 0 0 1 4.5 4Z"/></svg>
-      <h3>Order on DM</h3>
-      <p>See something you love? DM or WhatsApp us and we will take it from there.</p>
-      <a class="tlink" href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener"><span>Message us</span></a>
-    </div>
-  </div>
-</section>
--->
-
-<!-- 18 · FAQ (answers mirror faq.html) -->
-<section class="section hfaq"><div class="wrap hfaq-in">
-  <div class="hfaq-head"><p class="kick">Good to know</p><h2 class="h-section">Questions, Answered</h2><p class="sub">Can’t find what you need? DM us on Instagram or message us on WhatsApp.</p><a class="tlink" href="faq.html"><span>See all FAQs</span></a></div>
-  <div class="faq"><details><summary>How do I place an order?</summary><p>Add pieces to your cart and check out, or send us a DM on Instagram or a message on WhatsApp with the piece you like.</p></details><details><summary>Do you deliver outside Zirakpur?</summary><p>Yes, across India. Most orders arrive in 5–8 days.</p></details><details><summary>How much is delivery?</summary><p>Free on orders over ₹2,499. Below that, a flat fee is shown at checkout.</p></details><details><summary>How long does a custom piece take?</summary><p>7–10 days after you approve the design preview.</p></details><details><summary>Can I send my own flowers?</summary><p>Yes. Dried flowers work best. We will guide you on how to send them.</p></details><details><summary>Do you gift wrap?</summary><p>Yes, free, with a handwritten note if you add one at checkout.</p></details></div>
-</div></section>
-
-<!-- 18 · FOOTER -->
 <footer class="site">
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <img class="mark-img" src="assets/pp-logo-gold.png" alt="Pretty Petals">
-        <p class="blurb">Pretty things for your pretty home. Decor, crockery, gifting and resin art from Zirakpur.</p>
-        <div class="news">
-          <h5>Stay updated</h5>
-          <p>New arrivals and festive edits, straight to your inbox.</p>
-          <form id="newsForm" data-demo="Thank you. Newsletter sign-up goes live with the Shopify store."><input type="email" required placeholder="Your e-mail" aria-label="Email address"><button class="btn btn-light" type="submit">Subscribe</button></form>
-        </div>
-      </div>
-      <div>
-        <h5>Shop</h5>
-        <ul>
-          <li><a href="collection.html">Best sellers</a></li>
-          <li><a href="collection.html">Crockery</a></li>
-          <li><a href="collection.html">Home decor</a></li>
-          <li><a href="product-custom.html">Resin art</a></li>
-          <li><a href="gifting.html">Gifting</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Customer care</h5>
-        <ul>
-          <li><a href="faq.html">FAQs</a></li>
-          <li><a href="policy.html">Shipping</a></li>
-          <li><a href="policy.html">Returns &amp; refunds</a></li><li><a href="login.html">My account</a></li><li><a href="gift-card.html">Gift cards</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">Our story</a></li><li><a href="contact.html">Contact</a></li>
-          <!-- <li><a href="blog.html">Petal Notes</a></li> -->
-          <li><a href="contact.html">Visit the store</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Contact</h5>
-        <ul>
-          <li>Chandigarh City Centre (CCC), VIP Road, Zirakpur, Punjab 140603</li>
-          <li><a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">DM or WhatsApp to order</a></li>
-        </ul>
-        <div class="social">
-          <a href="https://www.instagram.com/prettypetals.home" target="_blank" rel="noopener" aria-label="Instagram @prettypetals.home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a href="https://www.instagram.com/pretty.petalss._" target="_blank" rel="noopener" aria-label="Instagram @pretty.petalss._ (resin studio)"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© 2026 Pretty Petals. All rights reserved.</span>
-      <nav aria-label="Legal"><a href="policy.html">Refund policy</a><a href="policy.html">Privacy policy</a><a href="policy.html">Terms of service</a></nav>
-    </div>
+  <div class="f-top">
+    <p class="f-line">Pretty things for your pretty home.</p>
+    <div class="news"><label for="fMail">Hear about new arrivals and festive edits first.</label>
+      <form data-demo="Thank you. Newsletter sign-up goes live with the Shopify store."><input id="fMail" type="email" required placeholder="Your email" autocomplete="email"><button type="submit">Sign up</button></form></div>
   </div>
+  <div class="fgrid">
+    <div><h3>Shop</h3><ul><li><a href="collection.html?c=crockery">Crockery</a></li><li><a href="collection.html?c=decor">Home decor</a></li><li><a href="collection.html?c=resin">Resin art</a></li><li><a href="gifting.html">Gifting</a></li><li><a href="gift-card.html">Gift cards</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="faq.html">FAQs</a></li><li><a href="policy.html">Shipping</a></li><li><a href="policy.html">Returns and refunds</a></li><li><a href="login.html">My account</a></li></ul></div>
+    <div><h3>Pretty Petals</h3><ul><li><a href="about.html">Our story</a></li><li><a href="product-custom.html">Custom orders</a></li><li><a href="contact.html">Visit us</a></li></ul></div>
+    <div><h3>The store</h3><address>Chandigarh City Centre (CCC), VIP Road, Zirakpur, Punjab 140603</address><ul><li><a href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener">Get directions</a></li><li><a href="https://www.instagram.com/prettypetals.home" target="_blank" rel="noopener">Instagram @prettypetals.home</a></li><li><a href="https://www.instagram.com/pretty.petalss._" target="_blank" rel="noopener">Resin studio @pretty.petalss._</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Pretty Petals</span><nav aria-label="Legal"><a href="policy.html">Refund policy</a><a href="policy.html">Privacy policy</a><a href="policy.html">Terms of service</a></nav></div>
 </footer>
-
-<div class="nl" id="nl" aria-hidden="true"><div class="nl-box" role="dialog" aria-modal="true" aria-labelledby="nlT">
-  <img src="assets/gifting/pink-frame.jpg" alt="">
-  <div class="nl-in"><button class="dr-x" data-nl-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-    <p class="kick">The Petal List</p><h2 id="nlT">First Look at Every New Edit</h2><p>New arrivals, festive hampers and in-store events, straight to your inbox. No spam, just pretty things.</p>
-    <form data-demo="Thank you for joining the Petal List."><div class="field"><input type="email" placeholder="Your e-mail" aria-label="Email" required></div><button class="btn btn-solid" type="submit">Join the list</button></form>
-    <p class="fine">By subscribing you agree to our <a href="policy.html">privacy policy</a>.</p></div>
-</div></div>
 
 <dialog class="lb" id="lb" aria-label="Video player">
   <video id="lbVid" controls playsinline></video>
   <button class="lb-x" id="lbX" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=202611181620"></script>
-
+<script src="assets/site.js?v=202612225"></script>
 </body>
 </html>
