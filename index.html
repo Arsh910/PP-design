@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=202612225">
+<link rel="stylesheet" href="assets/theme.css?v=20261223">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce2"><div class="ann-rot"><p class="on">Free delivery within 50 km of Zirakpur</p><p>Order by DM or WhatsApp</p><p>Season sale, 15% off store-wide</p></div></div>
+<div class="announce2">Gift wrapping and handwritten notes, on us</div>
 <header class="head">
   <div class="head-in">
     <div>
@@ -32,8 +32,8 @@
         <li><a class="nav-link" href="collections.html" data-match="collection.html product.html">Shop</a>
           <div class="mega"><div class="mega-in">
             <div class="mcols">
-              <div><a class="mcol-h" href="collection.html?c=crockery">Crockery and table</a><ul class="mcol"><li><a href="collection.html?c=crockery">Everyday plates</a></li><li><a href="collection.html?c=crockery">Bowls and platters</a></li><li><a href="collection.html?c=crockery">Salt and pepper sets</a></li><li><a href="collection.html?c=drinkware">Mugs and cups</a></li><li><a href="collection.html?c=drinkware">Tumblers and bottles</a></li></ul></div>
-              <div><a class="mcol-h" href="collection.html?c=decor">Home decor</a><ul class="mcol"><li><a href="product.html">Statement furniture</a></li><li><a href="collection.html?c=decor">Cushions and throws</a></li><li><a href="collection.html?c=decor">Baskets and storage</a></li><li><a href="collection.html?c=decor">Wall clocks</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=crockery">Crockery and table</a><ul class="mcol"><li><a href="collection.html?c=crockery">Everyday plates</a></li><li><a href="collection.html?c=crockery">Bowls and platters</a></li><li><a href="collection.html?c=table">Salt and pepper sets</a></li><li><a href="collection.html?c=drinkware">Mugs and cups</a></li><li><a href="collection.html?c=drinkware">Tumblers and bottles</a></li></ul></div>
+              <div><a class="mcol-h" href="collection.html?c=decor">Home decor</a><ul class="mcol"><li><a href="product.html">Statement furniture</a></li><li><a href="collection.html?c=cushions">Cushions and throws</a></li><li><a href="collection.html?c=decor">Baskets and storage</a></li><li><a href="collection.html?c=clocks">Wall clocks</a></li></ul></div>
               <div><a class="mcol-h" href="collection.html?c=resin">Resin art</a><ul class="mcol"><li><a href="product-custom.html">Faith keepsakes</a></li><li><a href="collection.html?c=resin">Trays and platters</a></li><li><a href="product-custom.html">Name plates</a></li><li><a href="product-custom.html">Custom pieces</a></li></ul></div>
               <div><a class="mcol-h" href="gifting.html">Gifting</a><ul class="mcol"><li><a href="gifting.html">Festive hampers</a></li><li><a href="gifting.html#corporate">Corporate gifting</a></li><li><a href="gift-card.html">Gift cards</a></li></ul></div>
             </div>
@@ -56,31 +56,36 @@
 
 <main id="main">
 
-<!-- 1 · THE WINDOW: live reels side by side; hover or tap brings one forward -->
+<!-- 1 · THE WINDOW: expanding reels on desktop, swipeable on phones -->
 <section class="window on-dark">
-  <div class="win-head"><h1>Make home pretty.</h1>
-    <div class="win-side"><p>Plates, decor, hampers and handmade resin.</p><a class="btn btn-light" href="collections.html">Shop the store</a></div></div>
-  <div class="win-row" data-start="2">
-    <div class="pane" style="--at:50% 62%"><video muted loop playsinline preload="none" poster="assets/web/plates.jpg" data-src="assets/web/plates.mp4" aria-label="Hand-painted plates held up one after another"></video>
-      <button class="pane-pick" aria-label="Show Hand-painted plates"></button>
+  <div class="win-head">
+    <svg class="sprig" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 49Q25 47 49 22M23 42Q20 27 9 21Q9 35 23 42ZM33 36Q46 28 62 32Q48 43 33 36ZM37 32Q38 16 30 10Q26 23 37 32Z"/>
+      <path d="M49 22Q38 17 44 10Q48 5 53 14Q52 1 60 3Q67 5 60 15Q72 5 75 13Q77 21 62 20Q71 26 64 29Q57 31 54 22Q49 30 44 26Q41 23 49 22Z"/>
+      <circle cx="55" cy="19" r="2.5"/>
+    </svg>
+    <h1>Make home <em>pretty.</em></h1>
+    <p>Hand-painted plates, thoughtful gifts and resin keepsakes from our shop in Zirakpur.</p>
+    <a class="btn btn-light" href="collection.html">Shop the collection <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="win-row" id="windowReels" aria-label="Shop our favourites">
+    <div class="pane on" style="--at:50% 62%"><video muted loop playsinline preload="none" poster="assets/web/plates.jpg" data-src="assets/web/plates.mp4" aria-label="Hand-painted plates held up one after another"></video>
+      <button class="pane-pick" data-label="Plates" aria-label="Show Hand-painted plates"></button>
       <a class="pane-tag" href="collection.html?c=crockery"><b>Hand-painted plates</b><span>from ₹695</span></a>
       <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
     <div class="pane" style="--at:50% 40%"><video muted loop playsinline preload="none" poster="assets/web/sofa.jpg" data-src="assets/web/sofa.mp4" aria-label="Sunflower cushions and throw being styled on a sofa"></video>
-      <button class="pane-pick" aria-label="Show Sunflower Tufted Cushion"></button>
-      <a class="pane-tag" href="product.html"><b>Sunflower Tufted Cushion</b><span>₹1,295</span></a>
+      <button class="pane-pick" data-label="Cushions" aria-label="Show Sunflower cushion"></button>
+      <a class="pane-tag" href="product.html?item=cushion-sunflower"><b>Sunflower cushion</b><span>₹1,295</span></a>
       <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
-    <div class="pane on" style="--at:50% 68%"><video muted loop playsinline preload="none" poster="assets/web/table.jpg" data-src="assets/web/table.mp4" aria-label="Dice and fruit shaped salt and pepper shakers"></video>
-      <button class="pane-pick" aria-label="Show Salt and pepper sets"></button>
-      <a class="pane-tag" href="collection.html?c=crockery"><b>Salt and pepper sets</b><span>from ₹595</span></a>
+    <div class="pane" style="--at:50% 68%"><video muted loop playsinline preload="none" poster="assets/web/table.jpg" data-src="assets/web/table.mp4" aria-label="Dice and fruit shaped salt and pepper shakers"></video>
+      <button class="pane-pick" data-label="Tableware" aria-label="Show Salt &amp; pepper"></button>
+      <a class="pane-tag" href="collection.html?c=table"><b>Salt &amp; pepper</b><span>from ₹595</span></a>
       <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
-    <div class="pane" style="--at:50% 72%"><video muted loop playsinline preload="none" poster="assets/web/tumblers.jpg" data-src="assets/web/tumblers.mp4" aria-label="Colourful character tumblers on a table"></video>
-      <button class="pane-pick" aria-label="Show Character Tumblers"></button>
-      <a class="pane-tag" href="product.html"><b>Character Tumblers</b><span>₹899</span></a>
-      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
-    <div class="pane" style="--at:50% 70%"><video muted loop playsinline preload="none" poster="assets/web/shell.jpg" data-src="assets/web/shell.mp4" aria-label="Aqua seashell shaped luggage"></video>
-      <button class="pane-pick" aria-label="Show Seashell Luggage Set"></button>
-      <a class="pane-tag" href="product.html"><b>Seashell Luggage Set</b><span>₹7,499</span></a>
-      <button class="pane-stop" aria-label="Pause video"><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+  <div class="reel-nav">
+    <button aria-label="Previous product" aria-controls="windowReels">←</button>
+    <span aria-live="polite">1 / 3</span>
+    <button aria-label="Next product" aria-controls="windowReels">→</button>
   </div>
 </section>
 
@@ -89,18 +94,18 @@
   <div class="wrap sec-row"><h2 class="h-section" id="hCats">Shop by category</h2><a class="tlink" href="collections.html"><span>All collections</span></a></div>
   <div class="cats">
     <a class="cat c-a" href="collection.html?c=crockery"><img loading="lazy" src="assets/products/plate-lemon.jpg" alt=""><span>Crockery</span></a>
-    <a class="cat c-b" href="collection.html?c=decor"><img loading="lazy" src="assets/store/soft-furnishings.jpg" alt=""><span>Cushions and throws</span></a>
-    <a class="cat c-c" href="collection.html?c=drinkware"><img loading="lazy" src="assets/products/tumbler-blue.jpg" alt=""><span>Drinkware</span></a>
-    <a class="cat c-d" href="collection.html?c=decor"><img loading="lazy" src="assets/store/clock-wall.jpg" alt=""><span>Clocks</span></a>
+    <a class="cat c-b" href="collection.html?c=cushions"><img loading="lazy" src="assets/products/cushion-sofa.jpg" alt=""><span>Cushions and throws</span></a>
+    <a class="cat c-c" href="collection.html?c=drinkware"><img loading="lazy" src="assets/products/tumbler-set.jpg" alt=""><span>Drinkware</span></a>
+    <a class="cat c-d" href="collection.html?c=clocks"><img loading="lazy" src="assets/store/clock-wall.jpg" alt=""><span>Clocks</span></a>
     <a class="cat c-e" href="collection.html?c=resin"><img loading="lazy" src="assets/products/resin-trays.jpg" alt=""><span>Resin art</span></a>
   </div>
 </section>
 
 <!-- 3 · BESTSELLERS -->
-<section class="section" aria-labelledby="hBest">
+<section class="section best" aria-labelledby="hBest">
   <div class="wrap sec-row"><h2 class="h-section" id="hBest">Bestsellers</h2>
     <div class="tabs" role="group" aria-label="Filter bestsellers" data-grid="#pgrid"><button class="tab" aria-pressed="true" data-cat="all">All</button><button class="tab" aria-pressed="false" data-cat="crockery">Crockery</button><button class="tab" aria-pressed="false" data-cat="decor">Decor</button><button class="tab" aria-pressed="false" data-cat="under">Under ₹1,000</button></div></div>
-  <div class="pgrid-static twelve" id="pgrid">
+  <div class="pgrid-static" id="pgrid">
       <article class="card" data-cat="crockery under" data-price="695">
         <div class="im"><a href="product.html" aria-label="Ma Chérie Plate" tabindex="-1"></a><img loading="lazy" width="720" height="900" src="assets/products/plate-cherie.jpg" alt="Pink striped plate with cherries and the words Ma Chérie"><button class="qadd" data-name="Ma Chérie Plate" data-price="695" data-meta="Everyday Plate" aria-label="Add Ma Chérie Plate to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
         <div class="info"><h3 class="name"><a href="product.html">Ma Chérie Plate</a></h3><p class="price">₹695</p></div>
@@ -150,6 +155,7 @@
         <div class="info"><h3 class="name"><a href="product.html">Blue Vine Plate</a></h3><p class="price">₹695</p></div>
       </article>
   </div>
+  <div class="best-more"><button class="btn btn-outline" aria-controls="pgrid" aria-expanded="false">Show more pieces</button><a class="tlink" href="collection.html"><span>Shop all pieces</span></a></div>
 </section>
 
 <!-- 4 · PIECE OF THE WEEK -->
@@ -157,48 +163,35 @@
   <div class="piece-m"><video muted loop playsinline preload="none" poster="assets/web/statement.jpg" data-src="assets/web/statement.mp4" data-inview aria-label="The wristwatch coffee table being shown in the store"></video></div>
   <div class="piece-m"><img loading="lazy" src="assets/products/watch-dial.jpg" alt="Close view of the gear dial under the glass table top"></div>
   <div class="piece-in">
-    <div><h2 id="hPiece">It’s a watch. It’s a coffee table.</h2>
-      <p class="lead">Our piece of the week. Gear-detailed dials under glass, with gold straps that curve down to form the legs.</p></div>
+    <div><p class="piece-label">Piece of the week</p><h2 id="hPiece">It’s a watch. It’s a coffee table.</h2>
+      <p class="lead">Gear-detailed dials under glass, with gold straps that curve down to form the legs.</p></div>
     <div>
       <div class="sets" role="group" aria-label="Choose a set" data-buy="#pieceAdd"><button aria-pressed="true" data-v="Nesting pair" data-price="24999">Nesting pair<span>₹24,999</span></button><button aria-pressed="false" data-v="Large table only" data-price="14999">Large only<span>₹14,999</span></button><button aria-pressed="false" data-v="Small table only" data-price="11999">Small only<span>₹11,999</span></button></div>
-      <button class="btn btn-solid full js-add" id="pieceAdd" data-name="Wristwatch Coffee Table" data-price="24999" data-meta="Nesting pair" data-img="assets/products/watch-table.jpg">Add to cart</button>
+      <button class="btn btn-solid full js-add" id="pieceAdd" data-name="Wristwatch Coffee Table Set" data-price="24999" data-meta="Nesting pair" data-img="assets/products/watch-table.jpg">Add to cart</button>
       <a class="tlink" href="product.html"><span>Full details</span></a>
     </div>
   </div>
 </section>
 
-<!-- 5 · WALK THE SHOP: pins sit on a 3:2 photo, so positions hold at every width -->
-<section class="shop on-dark" aria-labelledby="hShop">
-  <div class="shop-tx"><h2 class="h-section" id="hShop">Walk the shop</h2><p>This is our store in Zirakpur. Tap a dot to see what’s on the shelf.</p></div>
-  <div class="shop-view"><div class="shop-pic"><img loading="lazy" width="1800" height="1200" src="assets/store/aisle.jpg" alt="The main aisle of the Pretty Petals store, with shelves of decor on both sides">
-      <button class="pin" style="left:52%;top:78%" aria-label="Wristwatch Coffee Table Set" data-name="Wristwatch Coffee Table Set" data-price="₹24,999" data-img="assets/products/watch-table.jpg" data-href="product.html"><i></i></button>
-      <button class="pin" style="left:47%;top:59%" aria-label="Watermelon Plate" data-name="Watermelon Plate" data-price="₹795" data-img="assets/products/plate-watermelon.jpg" data-href="product.html"><i></i></button>
-      <button class="pin" style="left:75%;top:28.5%" aria-label="Rattan Heart Baskets" data-name="Rattan Heart Baskets" data-price="₹1,895" data-img="assets/products/basket-heart.jpg" data-href="product.html"><i></i></button>
-      <button class="pin" style="left:57%;top:43%" aria-label="Cushions and throws" data-name="Cushions and throws" data-price="" data-img="assets/products/cushion-home.jpg" data-href="collection.html?c=decor"><i></i></button>
-      <button class="pin" style="left:28.5%;top:33%" aria-label="Wall clocks" data-name="Wall clocks" data-price="" data-img="assets/store/clock-wall.jpg" data-href="collection.html?c=decor"><i></i></button>
-      <button class="pin" style="left:91%;top:43.5%" aria-label="Mugs and jars" data-name="Mugs and jars" data-price="" data-img="assets/store/mugs.jpg" data-href="collection.html?c=drinkware"><i></i></button>
-  </div></div>
-</section>
-
-<!-- 6 · GIFTS: each occasion swaps the photo -->
+<!-- 5 · GIFTS: each occasion swaps the photo -->
 <section class="gifts" aria-labelledby="hGifts">
   <div class="gifts-pic"><img class="on" loading="lazy" src="assets/gifting/floral.jpg" alt="Gold mesh hamper with ivory flowers"><img loading="lazy" src="assets/gifting/wooden.jpg" alt="Carved wooden gift box with tea and sugar jars"><img loading="lazy" src="assets/gifting/pink-frame.jpg" alt="Clear frame hamper with pink drapes"><img loading="lazy" src="assets/gifting/woven.jpg" alt="Woven basket packed with treats"></div>
   <div class="gifts-tx">
-    <div><h2 class="h-section" id="hGifts">Who’s it for?</h2><p class="lead">Every gift is wrapped by hand in the store, with a handwritten note if you’d like one.</p></div>
+    <div><h2 class="h-section" id="hGifts">Gifts by occasion</h2><p class="lead">Every gift is wrapped by hand in the store, with a handwritten note if you’d like one.</p></div>
     <div class="occ">
       <a class="on" href="gifting.html"><b>Festive hampers</b><span>Made to order for the season</span></a>
-      <a href="gifting.html"><b>Housewarming</b><span>For friends with a new key</span></a>
-      <a href="collection.html"><b>Birthdays</b><span>Bright, fun and easy to love</span></a>
+      <a href="collection.html?c=housewarming"><b>Housewarming</b><span>For friends with a new key</span></a>
+      <a href="collection.html?c=birthday"><b>Birthdays</b><span>Bright, fun and easy to love</span></a>
       <a href="gifting.html#corporate"><b>Corporate</b><span>Branded hampers for your team</span></a>
     </div>
     <div><a class="btn btn-solid" href="gifting.html">See all gifts</a></div>
   </div>
 </section>
 
-<!-- 7 · MAKE ONE: live preview; the name and palette carry over to the order page -->
+<!-- 6 · MAKE ONE: live preview; the name and palette carry over to the order page -->
 <section class="make" aria-labelledby="hMake">
   <div class="make-in">
-    <header><h2 class="h-section" id="hMake">Put a name on it</h2><p class="lead">Resin keepsakes poured by hand with pressed flowers and gold leaf. Try yours here, then tell us the rest.</p></header>
+    <header><h2 class="h-section" id="hMake">Put a name on it</h2><p class="lead">We set pressed flowers in resin by hand, even the flowers from your wedding garland. Try a name and a colour below.</p></header>
     <form class="make-form" id="make">
       <div class="field" style="margin:0"><label for="mName">Name or text</label><input id="mName" maxlength="24" placeholder="Aanya &amp; Kabir" autocomplete="off"></div>
       <div><span class="flabel">Colours <b id="mPal">Blush &amp; gold</b></span>
@@ -228,8 +221,8 @@
   <div class="make-pic"><img loading="lazy" src="assets/store/hero-resin.jpg" alt="Handmade resin keepsakes with pressed flowers and gold leaf on a shelf"></div>
 </section>
 
-<!-- 8 · STORY -->
-<section class="story on-dark" style="margin-top:0" aria-labelledby="hStory">
+<!-- 7 · STORY -->
+<section class="story on-dark" aria-labelledby="hStory">
   <div class="story-v"><video muted loop playsinline preload="none" poster="assets/web/story.jpg" data-src="assets/web/story-loop.mp4" data-inview aria-label="Bisman telling the Pretty Petals story from a hanging chair in the store"></video>
     <button class="btn btn-light play-link" data-video="assets/web/story.mp4">Watch with sound</button></div>
   <div class="story-tx">
@@ -240,12 +233,26 @@
   </div>
 </section>
 
-<!-- 9 · VISIT -->
-<section class="visit" aria-labelledby="hVisit">
-  <img loading="lazy" src="assets/store/store-floor.jpg" alt="Lit shelves, woven lamps and a hanging macrame chair inside the store">
-  <div class="visit-tx"><h2 class="h-section" id="hVisit">Come see it in person</h2><p class="lead">Chandigarh City Centre (CCC), VIP Road, Zirakpur. Not everything makes it online.</p>
-    <div class="btn-row"><a class="btn btn-solid" href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener">Get directions</a><a class="btn btn-outline" href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Message us</a></div></div>
+<!-- 8 · WALK THE SHOP: pins sit on a 3:2 photo, so positions hold at every width -->
+<section class="shop on-dark" aria-labelledby="hShop">
+  <div class="shop-tour">
+    <div class="shop-tx"><h2 class="h-section" id="hShop">Walk the shop</h2><p>Tap a dot to shop the shelves.<span> Swipe to look around.</span></p></div>
+    <div class="shop-view"><div class="shop-pic"><img loading="lazy" width="1800" height="1200" src="assets/store/aisle.jpg" alt="The main aisle of the Pretty Petals store, with shelves of decor on both sides">
+      <button class="pin" style="left:52%;top:78%" aria-label="Wristwatch Coffee Table Set" data-name="Wristwatch Coffee Table Set" data-price="₹24,999" data-img="assets/products/watch-table.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:47%;top:59%" aria-label="Watermelon Plate" data-name="Watermelon Plate" data-price="₹795" data-img="assets/products/plate-watermelon.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:75%;top:28.5%" aria-label="Rattan Heart Baskets" data-name="Rattan Heart Baskets" data-price="₹1,895" data-img="assets/products/basket-heart.jpg" data-href="product.html"><i></i></button>
+      <button class="pin" style="left:57%;top:43%" aria-label="Cushions and throws" data-name="Cushions and throws" data-price="" data-img="assets/products/cushion-home.jpg" data-href="collection.html?c=cushions"><i></i></button>
+      <button class="pin" style="left:28.5%;top:33%" aria-label="Wall clocks" data-name="Wall clocks" data-price="" data-img="assets/store/clock-wall.jpg" data-href="collection.html?c=clocks"><i></i></button>
+      <button class="pin" style="left:91%;top:43.5%" aria-label="Mugs and jars" data-name="Mugs and jars" data-price="" data-img="assets/store/mugs.jpg" data-href="collection.html?c=drinkware"><i></i></button>
+    </div></div>
+  </div>
+  <div class="shop-address">
+    <p>Chandigarh City Centre, VIP Road, Zirakpur</p>
+    <a class="tlink" href="contact.html"><span>Visit us</span></a>
+    <a class="tlink" href="https://maps.app.goo.gl/jRsqGbub9CQCa4qNA" target="_blank" rel="noopener"><span>Get directions ↗</span></a>
+  </div>
 </section>
+
 </main>
 
 <footer class="site">
@@ -268,6 +275,6 @@
   <button class="lb-x" id="lbX" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </dialog>
 
-<script src="assets/site.js?v=202612225"></script>
+<script src="assets/site.js?v=20261223"></script>
 </body>
 </html>

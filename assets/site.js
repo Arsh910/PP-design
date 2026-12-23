@@ -7,7 +7,7 @@ const canMove = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const inr = n => '₹' + n.toLocaleString('en-IN');
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
 
-/* ---------- shared overlays: toast, cart drawer, search panel, menu, WhatsApp ---------- */
+/* ---------- shared overlays: toast, cart drawer, search panel and menu ---------- */
 document.body.insertAdjacentHTML('beforeend', `
 <div class="toast" id="toast" role="status"></div>
 <div class="scrim" id="scrim"></div>
@@ -42,11 +42,11 @@ document.body.insertAdjacentHTML('beforeend', `
 </div>
 <aside class="side" id="sideNav" role="dialog" aria-label="Menu" aria-hidden="true">
   <button class="dr-x" data-close aria-label="Close menu">${X}</button>
-  <nav class="side-links"><a href="collections.html" data-match="collection.html product.html">Shop</a><a href="gifting.html">Gifting</a><a href="product-custom.html">Custom orders</a><a href="about.html">Our story</a><a href="contact.html">Visit us</a></nav>
-  <nav class="side-sub"><a href="login.html">My account</a><a href="faq.html">FAQs</a></nav>
+  <nav class="side-links"><a href="collections.html" data-match="collection.html product.html">Shop</a><div class="side-cats"><a href="collection.html?c=crockery">Crockery</a><a href="collection.html?c=decor">Home decor</a><a href="collection.html?c=drinkware">Drinkware</a><a href="collection.html?c=resin">Resin art</a></div><a href="gifting.html">Gifting</a><a href="product-custom.html">Custom orders</a><a href="about.html">Our story</a><a href="contact.html">Visit us</a></nav>
+  <nav class="side-sub"><a href="login.html">My account</a><a href="faq.html">FAQs</a><a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Message the shop ↗</a></nav>
   <a class="side-promo" href="gifting.html"><img src="assets/gifting/woven.jpg" alt="" loading="lazy"><b>Festive hampers, made to order</b></a>
 </aside>
-<a class="wa" href="https://wa.me/910000000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1-.5 1.4-.5.5-1.2.8-1.9.7-1.1-.1-2.6-.7-4-2-1.5-1.4-2.4-3-2.6-4.1-.1-.7.1-1.3.3-1.6Z" fill="currentColor" stroke="none"/></svg></a>`);
+`);
 
 let tT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('show'), 2600) }
@@ -81,12 +81,21 @@ addEventListener('keydown', e => {
 });
 burger?.addEventListener('click', () => { openLayer(sideNav); burger.setAttribute('aria-expanded', true) });
 
-/* ---------- cart (sample state) ---------- */
+/* ---------- prototype cart shared by pages in this tab ---------- */
 const FREE_SHIP = 2499;
-const cart = [
-  { name: 'Ma Chérie Plate', meta: 'Everyday Plate', price: 695, qty: 2, img: 'assets/products/plate-cherie.jpg' },
-  { name: 'Pineapple Salt & Pepper', meta: 'Set of two', price: 595, qty: 1, img: 'assets/products/sp-pineapple.jpg' }
-];
+const bagKey = 'pretty-petals:bag';
+function loadBag() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(bagKey));
+    if (Array.isArray(saved?.cart)) return saved;
+  } catch { /* Private browsing may disable storage. */ }
+  return {cart:[], giftWrap:false, note:''};
+}
+let {cart, giftWrap, note} = loadBag();
+function saveBag() {
+  try { sessionStorage.setItem(bagKey, JSON.stringify({cart, giftWrap, note})) }
+  catch { /* The current drawer still works without storage. */ }
+}
 const RECS = [
   { name: 'Blossom Plate', meta: 'Everyday Plate', price: 695, img: 'assets/products/plate-blossom.jpg' },
   { name: 'Character Tumblers', meta: 'Drinkware', price: 899, img: 'assets/products/tumbler-set.jpg' },
@@ -94,11 +103,32 @@ const RECS = [
   { name: 'Floral Resin Trays', meta: 'Resin Art', price: 1995, img: 'assets/products/resin-trays.jpg' }
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let giftWrap = false;
+const cartTable = $('main .cart-table[data-live]');
+function renderBagPage(count, sub) {
+  if (!cartTable) return;
+  $('#cartEmpty').hidden = !!count;
+  $('.cart-wrap').hidden = !count;
+  $('[data-count]').textContent = count ? count + (count === 1 ? ' piece' : ' pieces') : 'Your cart is empty.';
+  $('tbody', cartTable).innerHTML = cart.map((item,i) => `<tr>
+    <td><div class="cline"><img src="${esc(item.img)}" alt=""><div><b>${esc(item.name)}</b><span>${esc(item.meta)}</span><br><button class="dr-rm" data-rm="${i}">Remove</button></div></div></td>
+    <td><div class="qty"><button data-q="${i}" data-d="-1" aria-label="One fewer ${esc(item.name)}" ${item.qty === 1 ? 'disabled' : ''}>−</button><span>${item.qty}</span><button data-q="${i}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div></td>
+    <td><b>${inr(item.qty * item.price)}</b></td>
+  </tr>`).join('');
+  $$('[data-sub]').forEach(el => el.textContent = inr(sub));
+  $('[data-ship]').textContent = sub >= FREE_SHIP ? 'Free' : 'At checkout';
+  $('[data-shipmsg]').textContent = $('#drShipMsg').textContent;
+  $('.summary .bar i').style.width = $('#drShipBar').style.width;
+  $('.summary input').checked = giftWrap;
+  $('#gnote').value = note;
+  $('#gnote').parentElement.hidden = !giftWrap;
+}
 const minus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>', plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>';
 function renderCart() {
   const count = cart.reduce((a, x) => a + x.qty, 0), sub = cart.reduce((a, x) => a + x.qty * x.price, 0);
-  $$('#cartN').forEach(n => n.textContent = count);
+  if (!count) { giftWrap = false; note = '' }
+  $$('#cartN').forEach(n => { n.textContent = count; n.hidden = !count });
+  $('#cartBtn')?.setAttribute('aria-label', 'Cart (' + count + ')');
+  $('#drNote').value = note;
   $('#drCount').textContent = `(${count})`;
   $('#drSub').textContent = count ? inr(sub) : '';
   $('#drItems').innerHTML = cart.map((x, i) => `<li>
@@ -113,6 +143,8 @@ function renderCart() {
   const left = FREE_SHIP - sub;
   $('#drShipMsg').innerHTML = left > 0 ? `Add <b>${inr(left)}</b> more for free delivery` : 'You have <b>free delivery</b>';
   $('#drShipBar').style.width = Math.min(sub / FREE_SHIP, 1) * 100 + '%';
+  renderBagPage(count, sub);
+  saveBag();
   const gb = $('#drGiftBtn');
   gb.setAttribute('aria-pressed', giftWrap); gb.textContent = giftWrap ? 'Added' : 'Add';
   $('#drGift').classList.toggle('on', giftWrap);
@@ -121,21 +153,41 @@ function renderCart() {
     <div><b class="dr-name">${esc(r.name)}</b><span class="dr-price">${inr(r.price)}</span></div>
     <button type="button" class="dr-add" data-rec="${esc(r.name)}" aria-label="Add ${esc(r.name)} to cart">Add</button></li>`).join('');
 }
-$('#drItems').addEventListener('click', e => {
+function editLine(e) {
   const q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
   const sel = q && `[data-q="${q.dataset.q}"][data-d="${q.dataset.d}"]`;
   if (q) { const it = cart[q.dataset.q]; it.qty = Math.max(1, it.qty + +q.dataset.d) }
   if (rm) cart.splice(rm.dataset.rm, 1);
-  if (q || rm) { renderCart(); const b = sel && $(sel); (b && !b.disabled ? b : $('.dr-x', $('#cartDrawer'))).focus() }
+  if (q || rm) {
+    renderCart();
+    const b = sel && $(sel,e.currentTarget);
+    const fallback = e.currentTarget === cartTable ? $('button:not(:disabled)',cartTable) || $('#cartEmpty a') : $('#cartDrawer .dr-x');
+    (b && !b.disabled ? b : fallback).focus();
+  }
+}
+$('#drItems').addEventListener('click', editLine);
+cartTable?.addEventListener('click', editLine);
+$('.summary input')?.addEventListener('change', e => { giftWrap = e.target.checked; renderCart() });
+$$('#drNote,#gnote').forEach(field => field.addEventListener('input', () => {
+  note = field.value;
+  const other = field.id === 'drNote' ? $('#gnote') : $('#drNote');
+  if (other) other.value = note;
+  saveBag();
+}));
+addEventListener('pageshow', e => {
+  if (e.persisted) { ({cart, giftWrap, note} = loadBag()); closeLayers(); renderCart() }
 });
 $('#drGiftBtn').addEventListener('click', () => { giftWrap = !giftWrap; renderCart(); if (giftWrap) $('#drNote').focus() });
 $('#drRecs').addEventListener('click', e => {
   const b = e.target.closest('[data-rec]'); if (!b) return;
-  cart.push({ qty: 1, ...RECS.find(r => r.name === b.dataset.rec) });
+  cart.push({ ...RECS.find(r => r.name === b.dataset.rec), qty:1, meta:'' });
   renderCart(); toast(b.dataset.rec + ' added to your cart.'); $('.dr-x', $('#cartDrawer')).focus();
 });
 function addToCart(item) {
-  const hit = cart.find(x => x.name === item.name && x.meta === (item.meta || ''));
+  if (item.name === 'Wristwatch Coffee Table Set' && !item.meta.includes(' · ')) {
+    item.meta = (item.meta || 'Nesting pair') + ' · Antique gold';
+  }
+  const hit = cart.find(x => x.name === item.name && x.price === item.price && x.meta === (item.meta || ''));
   hit ? hit.qty += item.qty || 1 : cart.unshift({ ...item, qty: item.qty || 1, meta: item.meta || '' });
   renderCart(); $('#cartN')?.classList.add('bump'); setTimeout(() => $('#cartN')?.classList.remove('bump'), 260);
   openLayer($('#cartDrawer'));
@@ -148,7 +200,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   e.preventDefault();
   const card = b.closest('.card');
-  addToCart({ name: b.dataset.name, price: +(b.dataset.price || card?.dataset.price || 0), img: b.dataset.img || card?.querySelector('img')?.getAttribute('src') || '', meta: b.dataset.meta || '' });
+  addToCart({ name: b.dataset.name, price: +(b.dataset.price || card?.dataset.price || 0), img: b.dataset.img || card?.querySelector('img')?.getAttribute('src') || '', meta: card ? '' : b.dataset.meta || '' });
 });
 
 /* ---------- predictive search (sample catalogue) ---------- */
@@ -159,12 +211,31 @@ const CATALOG = [
   ['Dice Salt & Pepper', 645, 'assets/products/sp-dice.jpg'], ['Wristwatch Coffee Table Set', 24999, 'assets/products/watch-table.jpg'], ['Faith Keepsake Stand', 2495, 'assets/products/resin-faith.jpg'],
   ['Floral Resin Trays', 1995, 'assets/products/resin-trays.jpg'], ['Racer Wall Clock', 3995, 'assets/products/clock-race.jpg'],
   ['Sunflower Tufted Throw', 3495, 'assets/products/throw-sunflower.jpg'], ['Seashell Luggage Set', 7499, 'assets/products/shell-set.jpg'],
+  ['The Wooden Gift Box', 0, 'assets/gifting/wooden.jpg'], ['The Pink Frame Hamper', 0, 'assets/gifting/pink-frame.jpg'],
   ['The Woven Gift Basket', 0, 'assets/gifting/woven.jpg'], ['Rattan Heart Baskets', 1895, 'assets/products/basket-heart.jpg']
 ];
+const products = CATALOG.map(([name, price, img]) => {
+  const id = img.split('/').pop().replace('.jpg', '');
+  const url = id === 'watch-table' ? 'product.html' : 'product.html?item=' + id;
+  return {id, name, price, img, url};
+});
+function matches(query) {
+  const normal = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/s\b/g, '');
+  const words = normal(query.trim()).split(/\s+/).filter(w => w !== 'and' && w !== '&');
+  return products.filter(p => {
+    const label = normal(p.name + (p.price ? '' : ' gift hamper'));
+    return words.every(word => label.includes(word));
+  });
+}
 function renderSuggest(q) {
-  q = q.trim().toLowerCase();
-  const hits = CATALOG.filter(p => !q || p[0].toLowerCase().includes(q)).slice(0, 5);
-  $('#sxRes').innerHTML = hits.length ? hits.map(p => `<li><a href="product.html"><img src="${p[2]}" alt=""><span>${esc(p[0])}</span><b>${p[1] ? inr(p[1]) : 'On enquiry'}</b></a></li>`).join('') : `<li class="none">No products for “${esc(q)}”. Try “plate” or “resin”.</li>`;
+  const hits = matches(q).slice(0, 5);
+  $('#sxRes').innerHTML = hits.length ? hits.map(p => `<li><a href="${p.url}"><img src="${p.img}" alt=""><span>${esc(p.name)}</span><b>${p.price ? inr(p.price) : 'On enquiry'}</b></a></li>`).join('') : `<li class="none">No products for “${esc(q)}”. Try “plate” or “resin”.</li>`;
+}
+function productCard(p) {
+  const add = p.price ? `<button class="qadd" data-name="${esc(p.name)}" data-price="${p.price}" aria-label="Add ${esc(p.name)} to cart">+</button>`
+    : '<a class="qadd qenq" href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Enquire</a>';
+  return `<article class="card"><div class="im"><a href="${p.url}" aria-label="${esc(p.name)}" tabindex="-1"></a><img loading="lazy" src="${p.img}" alt="${esc(p.name)}">${add}</div>
+    <div class="info"><h3 class="name"><a href="${p.url}">${esc(p.name)}</a></h3><p class="price">${p.price ? inr(p.price) : 'On enquiry'}</p></div></article>`;
 }
 renderSuggest('');
 $('#sxInput').addEventListener('input', e => renderSuggest(e.target.value));
@@ -176,48 +247,194 @@ const here = (location.pathname.split('/').pop() || 'index.html').replace(/^([^.
 
 /* prototype only: one collection template stands in for every collection, so swap its heading by ?c= */
 const params = new URLSearchParams(location.search), colKey = params.get('c');
-const colCopy = { decor: ['Home decor', 'Cushions, throws, baskets and statement pieces that make a room feel finished.'], festive: ['Festive edit', 'Hampers, table pieces and gifts picked for the season.'], drinkware: ['Drinkware', 'Mugs and character tumblers for your everyday sip.'], resin: ['Resin art', 'Keepsakes, trays and clocks, poured by hand and made to keep.'], crockery: ['Crockery', 'Stripes, cherries and blooms. Everyday plates and table pieces that make a Tuesday dinner look planned.'] }[colKey];
+const colCopy = {
+  table: ['Salt & pepper', 'A pair of pineapples or a roll of the dice for the table.'],
+  cushions: ['Cushions and throws', 'Tufted sunflowers for your sofa.'],
+  clocks: ['Wall clocks', 'Clocks from our Zirakpur showroom.'],
+  housewarming: ['Housewarming gifts', 'For the first meal in a new home.'],
+  birthday: ['Birthday gifts', 'For their favourite corner of the house.'],
+  decor: ['Home decor', 'Cushions, throws, baskets and statement pieces that make a room feel finished.'], festive: ['Festive edit', 'Hampers, table pieces and gifts picked for the season.'], drinkware: ['Drinkware', 'Mugs and character tumblers for your everyday sip.'], resin: ['Resin art', 'Keepsakes, trays and clocks, poured by hand and made to keep.'], crockery: ['Crockery', 'Stripes, cherries and blooms. Everyday plates and table pieces that make a Tuesday dinner look planned.'] }[colKey];
 if (here === 'collection.html') {
   if (colKey !== 'festive') $$('.card[data-only="festive"]').forEach(c => c.remove());
   if (colCopy) { $('.col-head h1').textContent = colCopy[0]; $('.col-head p').textContent = colCopy[1]; $('.crumbs span:last-child').textContent = colCopy[0]; document.title = colCopy[0] + ' | Pretty Petals' }
 }
 
-/* ---------- announcement ---------- */
-$$('.ann-rot').forEach(r => {
-  const ps = $$('p', r); let i = 0;
-  if (ps.length > 1 && canMove) setInterval(() => { if (document.hidden || r.matches(':hover')) return; ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on') }, 5000);
+/* The prototype uses a single product template, including search and shelf links. */
+if ($('#results')) {
+  const term = params.get('q') ?? 'plates';
+  $$('[data-query]').forEach(el => el.tagName === 'INPUT' ? el.value = term : el.textContent = term || 'Everything');
+  const hits = matches(term);
+  $('#resultCount').textContent = hits.length ? hits.length + (hits.length === 1 ? ' piece' : ' pieces') : 'No matches. Try “plates”, “resin” or “hamper”.';
+  $('#results').innerHTML = hits.map(productCard).join('');
+}
+const descriptions = {
+  'plate-cherie': 'Cherries on pink stripes, finished with a fine red rim and a little French greeting.',
+  'plate-lemon': 'A sprig of lemons on sky-blue stripes. Pair it with the cherry plate for a mismatched table.',
+  'plate-vine': 'A fine blue vine circles the rim, leaving the centre clear for whatever you’re serving.',
+  'plate-watermelon': 'A watermelon slice with a green rim and painted black seeds.',
+  'plate-blossom': 'Little pink flowers scattered across a cream plate with a red rim.',
+  'cushion-sunflower': 'Raised yellow petals and long green stems on a cream cushion. Pair it with the matching throw.',
+  'throw-sunflower': 'A cream throw with tufted sunflowers and a fringed edge.',
+  'tumbler-set': 'Colourful tumblers with matching lids and straws. Message us for the designs on the shelf today.',
+  'sp-pineapple': 'Two little pineapples with green crowns, one for salt and one for pepper.',
+  'sp-dice': 'A red die and a white die for the table, with a matching black tray.',
+  'shell-set': 'Aqua luggage with moulded shell ridges and a smaller matching case.',
+  'basket-heart': 'Woven baskets with heart details for keeping small things together on a shelf.',
+  'clock-race': 'A black dial with a different little car at each hour.',
+  'resin-faith': 'Round devotional keepsakes with pressed flowers. Ask the studio about a custom design.',
+  'resin-trays': 'Flower-shaped resin trays with gold edges and petal details.',
+};
+const selected = products.find(p => p.id === params.get('item'));
+if (here === 'product.html' && selected && selected.id !== 'watch-table') {
+  const p = selected;
+  document.title = p.name + ' | Pretty Petals';
+  $('.pdp-gal').innerHTML = `<div><img src="${p.img}" alt="${esc(p.name)}"></div>`;
+  $('.pdp-info h1').textContent = p.name;
+  $('.crumbs span:last-child').textContent = p.name;
+  $$('#pdpPrice,[data-price-out]').forEach(el => el.textContent = p.price ? inr(p.price) : 'On enquiry');
+  $('.pdp-lead').textContent = descriptions[p.id] || 'A made-to-order gift from our Zirakpur store. Message us to choose the contents and confirm the price.';
+  $$('.pdp-info .opt').forEach(group => group.remove());
+  $('.js-pdp').dataset.name = p.name;
+  if (!p.price) {
+    $('.buybar').remove();
+    $('.pdp-buy').innerHTML = '<a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener" class="btn btn-solid">Enquire about this gift ↗</a>';
+    $('.pdp-fine').remove();
+  }
+  $('.pdp-info .acc').innerHTML = `<details open><summary>Gifting</summary><div class="body">We wrap gifts by hand at the shop. You can add a note in your cart.</div></details>
+    <details><summary>Delivery and returns</summary><div class="body"><a class="tlink" href="policy.html"><span>Read our delivery and returns policy</span></a></div></details>`;
+  const related = products.filter(other => other !== p);
+  const family = p.id.split('-')[0];
+  const rank = item => item.id.startsWith(family + '-') ? 0 : Boolean(item.price) === Boolean(p.price) ? 1 : 2;
+  related.sort((a,b) => rank(a) - rank(b));
+  $('.pgrid-static').innerHTML = related.slice(0,4).map(productCard).join('');
+  $('.sec-row .tlink').href = 'collection.html';
+  $('.sec-row .tlink span').textContent = 'Shop all pieces';
+}
+$$('.card, .pin').forEach(el => {
+  const image = el.dataset.img || $('img', el)?.getAttribute('src');
+  const item = products.find(p => p.img === image);
+  if (!item) return;
+  if (el.matches('.pin')) el.dataset.href = item.url;
+  else $$('a[href="product.html"]', el).forEach(a => a.href = item.url);
 });
 
-/* ---------- home: the window. One pane is in focus, plays its reel and shows its product ---------- */
-const row = $('.win-row');
-if (row) {
-  const panes = $$('.pane', row); let stopped = !canMove;
-  const show = (p, first) => {
-    panes.forEach(x => {
-      const on = x === p, v = $('video', x); x.classList.toggle('on', on);
-      $('.pane-stop', x).classList.toggle('off', stopped);
-      $('.pane-stop', x).setAttribute('aria-label', stopped ? 'Play video' : 'Pause video');
-      if (on && !stopped) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => { }) } else v.pause();
+if ($('.pdp-gal')) {
+  const slides = $$('.pdp-gal > div');
+  if (slides.length > 1) slides.forEach((slide,i) => slide.dataset.count = (i + 1) + ' / ' + slides.length);
+  const viewer = document.createElement('dialog');
+  viewer.className = 'photo-view';
+  viewer.setAttribute('aria-label', 'Product photo');
+  viewer.innerHTML = `<img alt=""><button aria-label="Close photo" class="dr-x">${X}</button>`;
+  document.body.append(viewer);
+  viewer.addEventListener('click', () => viewer.close());
+  $$('.pdp-gal img').forEach(img => {
+    const button = document.createElement('button');
+    button.className = 'pdp-zoom';
+    button.setAttribute('aria-label', 'Enlarge ' + img.alt);
+    button.addEventListener('click', () => {
+      $('img',viewer).src = img.src;
+      $('img',viewer).alt = img.alt;
+      viewer.showModal();
     });
-  };
-  // the middle pane is already open in the HTML; this starts its video
-  show(panes[+row.dataset.start]);
-  panes.forEach(p => {
-    const pick = $('.pane-pick', p); let t;
-    pick.addEventListener('click', () => { show(p); setTimeout(() => $('.pane-tag', p).focus({ preventScroll: true }), 520) });
-    if (matchMedia('(hover:hover)').matches) { p.addEventListener('mouseenter', () => { t = setTimeout(() => p.classList.contains('on') || show(p), 140) }); p.addEventListener('mouseleave', () => clearTimeout(t)) }
-    $('.pane-stop', p).addEventListener('click', () => { stopped = !stopped; show(p) });
+    img.after(button);
   });
-  new IntersectionObserver(([e]) => { const v = $('.pane.on video', row); if (v) e.isIntersecting && !stopped ? v.src && v.play().catch(() => { }) : v.pause() }).observe(row);
 }
 
-/* ---------- filter tabs over a grid ---------- */
-$$('.tabs').forEach(g => g.addEventListener('click', e => {
-  const t = e.target.closest('.tab'); if (!t) return;
-  $$('.tab', g).forEach(x => x.setAttribute('aria-pressed', x === t));
-  const grid = g.dataset.grid && $(g.dataset.grid), c = t.dataset.cat; if (!grid) return;
-  $$(':scope>[data-cat]', grid).forEach(card => { const on = c === 'all' || card.dataset.cat.split(' ').includes(c); card.classList.toggle('hide', !on); card.classList.remove('enter'); if (on) { void card.offsetWidth; card.classList.add('enter') } });
-}));
+/* The shop window expands on desktop and snaps to a reel on touch screens. */
+const row = $('.win-row');
+if (row) {
+  const panes = $$('.pane', row);
+  const narrow = matchMedia('(max-width:800px)');
+  let current = 0, stopped = !canMove, visible = false;
+  function show(index) {
+    current = index;
+    panes.forEach((p, i) => {
+      const v = $('video', p), stop = $('.pane-stop', p);
+      p.classList.toggle('on', i === index);
+      stop.classList.toggle('off', stopped);
+      stop.setAttribute('aria-label', stopped ? 'Play video' : 'Pause video');
+      if (i === index && visible && !stopped) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      } else v.pause();
+    });
+    $('.reel-nav span').textContent = (index + 1) + ' / ' + panes.length;
+  }
+  function select(index) {
+    show(index);
+    if (narrow.matches) {
+      const box = panes[index].getBoundingClientRect();
+      row.scrollBy({left:box.left + box.width / 2 - innerWidth / 2, behavior:canMove ? 'smooth' : 'instant'});
+    }
+  }
+  panes.forEach((p, i) => {
+    let timer;
+    $('.pane-pick', p).addEventListener('click', () => {
+      select(i);
+      $('.pane-tag', p).focus({preventScroll:true});
+    });
+    p.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !narrow.matches && current !== i)
+        timer = setTimeout(() => show(i), 220);
+    });
+    p.addEventListener('pointerleave', () => clearTimeout(timer));
+    $('.pane-stop', p).addEventListener('click', () => { stopped = !stopped; show(i) });
+  });
+  $$('.reel-nav button').forEach((btn, i) => btn.addEventListener('click', () =>
+    select((current + (i ? 1 : -1) + panes.length) % panes.length)));
+  let settle;
+  row.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (!narrow.matches) return;
+      const index = panes.findIndex(p => {
+        const box = p.getBoundingClientRect();
+        return box.left <= innerWidth / 2 && box.right >= innerWidth / 2;
+      });
+      if (index >= 0 && index !== current) show(index);
+    }, 100);
+  });
+  narrow.addEventListener('change', () => show(0));
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; show(current) }).observe(row);
+}
+
+/* The first two rows are an edit. Each filter still searches the full shelf. */
+$$('.tabs').forEach(group => {
+  const grid = group.dataset.grid && $(group.dataset.grid);
+  if (!grid) return;
+  const cards = $$(':scope > [data-cat]', grid);
+  const more = $('.best-more button', group.closest('section'));
+  let expanded = false;
+  function render() {
+    const cat = $('.tab[aria-pressed=true]', group).dataset.cat;
+    const limit = more ? 2 * Number(getComputedStyle(grid).getPropertyValue('--c')) : Infinity;
+    let total = 0;
+    cards.forEach(card => {
+      const match = cat === 'all' || card.dataset.cat.split(' ').includes(cat);
+      if (match) total++;
+      card.classList.toggle('hide', !match || (!expanded && total > limit));
+    });
+    if (more) {
+      more.hidden = total <= limit;
+      more.setAttribute('aria-expanded', expanded);
+      more.textContent = expanded ? 'Show fewer pieces' : 'Show more pieces';
+    }
+  }
+  group.addEventListener('click', e => {
+    const tab = e.target.closest('.tab');
+    if (!tab) return;
+    $$('.tab', group).forEach(x => x.setAttribute('aria-pressed', x === tab));
+    expanded = false;
+    render();
+  });
+  more?.addEventListener('click', () => {
+    expanded = !expanded;
+    render();
+    if (!expanded) group.scrollIntoView({block:'start'});
+  });
+  if (more) addEventListener('resize', render);
+  render();
+});
 
 /* ---------- option groups: price, labels, buttons ---------- */
 $$('.opts,.sets').forEach(g => g.addEventListener('click', e => {
@@ -254,7 +471,7 @@ if (shopPic) {
   shopPic.addEventListener('click', e => { if (!e.target.closest('.pin-card')) close() });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(true) });
   // phones: start the pan at the middle of the store
-  const view = shopPic.parentElement, centre = () => { if (innerWidth <= 760) view.scrollLeft = shopPic.offsetWidth * .28 };
+  const view = shopPic.parentElement, centre = () => { if (innerWidth <= 760) view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2 };
   centre(); addEventListener('load', centre);
 }
 
@@ -290,7 +507,34 @@ if ($('#pName')) {
 }
 
 /* ---------- video: play when in view, full version with sound in a dialog ---------- */
-$$('video[data-inview]').forEach(v => { if (canMove) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => { }) } else v.pause() }), { threshold: .2 }).observe(v) });
+$$('video[data-inview]').forEach(video => {
+  const toggle = document.createElement('button');
+  toggle.className = 'pane-stop';
+  video.after(toggle);
+  let enabled = canMove;
+  const reflectPlayback = () => {
+    toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    toggle.innerHTML = video.paused
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  };
+  const play = () => {
+    if (!video.src) video.src = video.dataset.src;
+    video.play().catch(reflectPlayback);
+  };
+  reflectPlayback();
+  video.addEventListener('play', reflectPlayback);
+  video.addEventListener('pause', reflectPlayback);
+  toggle.addEventListener('click', () => {
+    enabled = video.paused;
+    if (enabled) play();
+    else video.pause();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (enabled && entry.isIntersecting) play();
+    else video.pause();
+  }, {threshold:0.2}).observe(video);
+});
 const lb = $('#lb'), lbVid = $('#lbVid');
 if (lb) {
   lb.addEventListener('close', () => { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load() });
@@ -299,37 +543,42 @@ if (lb) {
   $$('.play-link[data-video]').forEach(b => b.addEventListener('click', () => { lbVid.src = b.dataset.video; lb.showModal(); lbVid.play().catch(() => { }) }));
 }
 
-/* ---------- WhatsApp button waits until the first screen is scrolled past ---------- */
-const wa = $('.wa'), waShow = () => wa.classList.toggle('show', scrollY > innerHeight * .8);
-addEventListener('scroll', waShow, { passive: true }); waShow();
+/* On small screens footer headings become disclosures. */
+const compactFooter = matchMedia('(max-width:700px)');
+function layoutFooter() {
+  $$('.fgrid h3').forEach(heading => {
+    const label = heading.textContent;
+    if (!compactFooter.matches) { heading.textContent = label; return }
+    const toggle = document.createElement('button');
+    toggle.textContent = label;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true'));
+    heading.replaceChildren(toggle);
+  });
+}
+layoutFooter();
+compactFooter.addEventListener('change', layoutFooter);
 
 /* ---------- product page: quantity, add to cart, wishlist, sticky phone bar ---------- */
-$$('.qty').forEach(q => q.addEventListener('click', e => {
+$$('.pdp .qty').forEach(q => q.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const n = $('span', q); n.textContent = Math.max(1, +n.textContent + +b.dataset.d); q.dispatchEvent(new CustomEvent('qty', { bubbles: true }));
+  const n = $('span', q); n.textContent = Math.max(1, +n.textContent + +b.dataset.d);
 }));
 const pdpAdd = $('.js-pdp');
 if (pdpAdd) {
-  const add = () => addToCart({ name: pdpAdd.dataset.name, price: +$('#pdpPrice').textContent.replace(/\D/g, ''), img: $('.pdp-gal img').getAttribute('src'), meta: ($('#optSet') || $('#optPiece'))?.textContent || '', qty: +$('#pdpQty').textContent });
+  const add = () => {
+    const choices = $$('#optSet,#optFin,#optPiece,#optSize,#optPal').map(el => el.textContent);
+    const custom = ['#pName','#pDate','#pFlower','#pNote'].map(id => $(id)?.value.trim()).filter(value => value && value !== 'None');
+    addToCart({
+      name:pdpAdd.dataset.name, price:+$('#pdpPrice').textContent.replace(/\D/g, ''),
+      img:$('.pdp-gal img').getAttribute('src'), meta:[...choices, ...custom].join(' · '), qty:+$('#pdpQty').textContent
+    });
+  };
   pdpAdd.addEventListener('click', add);
   $('.buybar .btn')?.addEventListener('click', add);
   if ($('.buybar')) { document.body.classList.add('has-bar'); new IntersectionObserver(([e]) => $('.buybar').classList.toggle('show', !e.isIntersecting), { rootMargin: '0px 0px 100000px 0px' }).observe(pdpAdd) }
 }
 $$('.pdp-wish').forEach(w => w.addEventListener('click', () => { const on = w.getAttribute('aria-pressed') !== 'true'; w.setAttribute('aria-pressed', on); toast(on ? 'Saved to your wishlist.' : 'Removed from your wishlist.') }));
-
-/* ---------- cart page: totals follow the quantities ---------- */
-const cartTable = $('main .cart-table[data-live]');
-if (cartTable) {
-  const sum = () => {
-    let n = 0, t = 0;
-    $$('tbody tr', cartTable).forEach(r => { const q = +$('.qty span', r).textContent, p = +r.dataset.price; n += q; t += p * q; $('td:last-child b', r).textContent = inr(p * q) });
-    $$('[data-sub]').forEach(x => x.textContent = inr(t)); $('[data-count]').textContent = n ? `${n} ${n === 1 ? 'piece' : 'pieces'}, ready when you are.` : 'Your cart is empty.';
-    const free = t >= FREE_SHIP || !n; $('[data-ship]').textContent = free ? 'Free' : 'At checkout';
-    $('[data-shipmsg]').textContent = !n ? '' : free ? 'You have free delivery.' : `Add ${inr(FREE_SHIP - t)} more for free delivery.`; $('.summary .bar i').style.width = Math.min(1, t / FREE_SHIP) * 100 + '%';
-  };
-  cartTable.addEventListener('qty', sum);
-  cartTable.addEventListener('click', e => { const b = e.target.closest('.dr-rm'); if (b) { b.closest('tr').remove(); sum() } });
-}
 
 /* ---------- collection page: filter panel, chips, sort ---------- */
 (() => {
@@ -402,7 +651,8 @@ if (cartTable) {
     li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(li) } });
   });
   if (colKey === 'festive') chipFor('occ', 'festive')?.setAttribute('aria-pressed', 'true');
-  ({ crockery: ['plates', 'salt-pepper'], drinkware: ['drinkware'], resin: ['resin'], decor: ['cushions', 'furniture', 'baskets', 'clocks'] }[colKey] || []).forEach(v => chipFor('type', v)?.setAttribute('aria-pressed', 'true'));
+  if (['housewarming', 'birthday'].includes(colKey)) chipFor('occ', colKey)?.setAttribute('aria-pressed', 'true');
+  ({ table: ['salt-pepper'], cushions: ['cushions'], clocks: ['clocks'], crockery: ['plates', 'salt-pepper'], drinkware: ['drinkware'], resin: ['resin'], decor: ['cushions', 'furniture', 'baskets', 'clocks'] }[colKey] || []).forEach(v => chipFor('type', v)?.setAttribute('aria-pressed', 'true'));
   render();
 })();
 
@@ -410,5 +660,3 @@ if (cartTable) {
 $$('form[data-demo]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); toast(f.dataset.demo); f.reset() }));
 $$('a[href="#"]:not([onclick])').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('This goes live with the full Shopify store.') }));
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(b.dataset.copy); toast('Gift card code copied.') }));
-const q = params.get('q');
-if (q) $$('[data-query]').forEach(el => el.tagName === 'INPUT' ? el.value = q : el.textContent = q);
