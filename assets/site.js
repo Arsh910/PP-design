@@ -43,7 +43,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <aside class="side" id="sideNav" role="dialog" aria-label="Menu" aria-hidden="true">
   <button class="dr-x" data-close aria-label="Close menu">${X}</button>
   <nav class="side-links"><a href="collections.html" data-match="collection.html product.html">Shop</a><div class="side-cats"><a href="collection.html?c=crockery">Crockery</a><a href="collection.html?c=decor">Home decor</a><a href="collection.html?c=drinkware">Drinkware</a><a href="collection.html?c=resin">Resin art</a></div><a href="gifting.html">Gifting</a><a href="product-custom.html">Custom orders</a><a href="about.html">Our story</a><a href="contact.html">Visit us</a></nav>
-  <nav class="side-sub"><a href="login.html">My account</a><a href="faq.html">FAQs</a><a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Message the shop ↗</a></nav>
+  <nav class="side-sub"><a href="login.html">My account</a><a href="faq.html">FAQs</a><a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener">Message the shop</a></nav>
   <a class="side-promo" href="gifting.html"><img src="assets/gifting/woven.jpg" alt="" loading="lazy"><b>Festive hampers, made to order</b></a>
 </aside>
 `);
@@ -97,10 +97,10 @@ function saveBag() {
   catch { /* The current drawer still works without storage. */ }
 }
 const RECS = [
-  { name: 'Blossom Plate', meta: 'Everyday Plate', price: 695, img: 'assets/products/plate-blossom.jpg' },
-  { name: 'Character Tumblers', meta: 'Drinkware', price: 899, img: 'assets/products/tumbler-set.jpg' },
-  { name: 'Dice Salt & Pepper', meta: 'Set of two', price: 645, img: 'assets/products/sp-dice.jpg' },
-  { name: 'Floral Resin Trays', meta: 'Resin Art', price: 1995, img: 'assets/products/resin-trays.jpg' }
+  { name: 'Blossom Plate', meta: 'Everyday Plate', price: 695, img: 'assets/shop/plate-blossom.jpg' },
+  { name: 'Character Tumblers', meta: 'Drinkware', price: 899, img: 'assets/shop/tumbler-set.jpg' },
+  { name: 'Dice Salt & Pepper', meta: 'Set of two', price: 645, img: 'assets/shop/sp-dice.jpg' },
+  { name: 'Floral Resin Trays', meta: 'Resin Art', price: 1995, img: 'assets/shop/resin-trays.jpg' }
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cartTable = $('main .cart-table[data-live]');
@@ -205,14 +205,14 @@ document.addEventListener('click', e => {
 
 /* ---------- predictive search (sample catalogue) ---------- */
 const CATALOG = [
-  ['Ma Chérie Plate', 695, 'assets/products/plate-cherie.jpg'], ['Lemon Stripe Plate', 695, 'assets/products/plate-lemon.jpg'], ['Sunflower Tufted Cushion', 1295, 'assets/products/cushion-sunflower.jpg'],
-  ['Character Tumblers', 899, 'assets/products/tumbler-set.jpg'], ['The Floral Hamper', 0, 'assets/gifting/floral.jpg'], ['Blossom Plate', 695, 'assets/products/plate-blossom.jpg'],
-  ['Watermelon Plate', 795, 'assets/products/plate-watermelon.jpg'], ['Blue Vine Plate', 695, 'assets/products/plate-vine.jpg'], ['Pineapple Salt & Pepper', 595, 'assets/products/sp-pineapple.jpg'],
-  ['Dice Salt & Pepper', 645, 'assets/products/sp-dice.jpg'], ['Wristwatch Coffee Table Set', 24999, 'assets/products/watch-table.jpg'], ['Faith Keepsake Stand', 2495, 'assets/products/resin-faith.jpg'],
-  ['Floral Resin Trays', 1995, 'assets/products/resin-trays.jpg'], ['Racer Wall Clock', 3995, 'assets/products/clock-race.jpg'],
-  ['Sunflower Tufted Throw', 3495, 'assets/products/throw-sunflower.jpg'], ['Seashell Luggage Set', 7499, 'assets/products/shell-set.jpg'],
+  ['Ma Chérie Plate', 695, 'assets/shop/plate-cherie.jpg'], ['Lemon Stripe Plate', 695, 'assets/shop/plate-lemon.jpg'], ['Sunflower Tufted Cushion', 1295, 'assets/shop/cushion-sunflower.jpg'],
+  ['Character Tumblers', 899, 'assets/shop/tumbler-set.jpg'], ['The Floral Hamper', 0, 'assets/gifting/floral.jpg'], ['Blossom Plate', 695, 'assets/shop/plate-blossom.jpg'],
+  ['Watermelon Plate', 795, 'assets/shop/plate-watermelon.jpg'], ['Blue Vine Plate', 695, 'assets/shop/plate-vine.jpg'], ['Pineapple Salt & Pepper', 595, 'assets/shop/sp-pineapple.jpg'],
+  ['Dice Salt & Pepper', 645, 'assets/shop/sp-dice.jpg'], ['Wristwatch Coffee Table Set', 24999, 'assets/shop/watch-table.jpg'], ['Faith Keepsake Stand', 2495, 'assets/shop/resin-faith.jpg'],
+  ['Floral Resin Trays', 1995, 'assets/shop/resin-trays.jpg'], ['Racer Wall Clock', 3995, 'assets/shop/clock-race.jpg'],
+  ['Sunflower Tufted Throw', 3495, 'assets/shop/throw-sunflower.jpg'], ['Seashell Luggage Set', 7499, 'assets/shop/shell-set.jpg'],
   ['The Wooden Gift Box', 0, 'assets/gifting/wooden.jpg'], ['The Pink Frame Hamper', 0, 'assets/gifting/pink-frame.jpg'],
-  ['The Woven Gift Basket', 0, 'assets/gifting/woven.jpg'], ['Rattan Heart Baskets', 1895, 'assets/products/basket-heart.jpg']
+  ['The Woven Gift Basket', 0, 'assets/gifting/woven.jpg'], ['Rattan Heart Baskets', 1895, 'assets/shop/basket-heart.jpg']
 ];
 const products = CATALOG.map(([name, price, img]) => {
   const id = img.split('/').pop().replace('.jpg', '');
@@ -288,7 +288,7 @@ const selected = products.find(p => p.id === params.get('item'));
 if (here === 'product.html' && selected && selected.id !== 'watch-table') {
   const p = selected;
   document.title = p.name + ' | Pretty Petals';
-  $('.pdp-gal').innerHTML = `<div><img src="${p.img}" alt="${esc(p.name)}"></div>`;
+  $('.pdp-gal').innerHTML = `<div><img src="${p.img.replace('assets/shop/', 'assets/products/')}" alt="${esc(p.name)}"></div>`;
   $('.pdp-info h1').textContent = p.name;
   $('.crumbs span:last-child').textContent = p.name;
   $$('#pdpPrice,[data-price-out]').forEach(el => el.textContent = p.price ? inr(p.price) : 'On enquiry');
@@ -297,7 +297,7 @@ if (here === 'product.html' && selected && selected.id !== 'watch-table') {
   $('.js-pdp').dataset.name = p.name;
   if (!p.price) {
     $('.buybar').remove();
-    $('.pdp-buy').innerHTML = '<a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener" class="btn btn-solid">Enquire about this gift ↗</a>';
+    $('.pdp-buy').innerHTML = '<a href="https://ig.me/m/prettypetals.home" target="_blank" rel="noopener" class="btn btn-solid">Enquire about this gift</a>';
     $('.pdp-fine').remove();
   }
   $('.pdp-info .acc').innerHTML = `<details open><summary>Gifting</summary><div class="body">We wrap gifts by hand at the shop. You can add a note in your cart.</div></details>
@@ -601,6 +601,13 @@ $$('.pdp-wish').forEach(w => w.addEventListener('click', () => { const on = w.ge
   const picked = () => chips.filter(isOn).reduce((m, c) => ((m[facetOf(c)] ||= []).push(c.dataset.v), m), {});
   // options in one facet widen (OR); different facets narrow (AND)
   const passes = (card, sel, skip) => Object.entries(sel).every(([f, vs]) => f === skip || vs.some(v => hit(card, f, v)));
+  // the custom-piece card stretches over whatever cells are left, so the last row is always full
+  const fitPromo = () => {
+    if (!promo) return;
+    const c = +getComputedStyle(grid).getPropertyValue('--c') || 2, span = c - cards.length % c;
+    promo.style.gridColumn = 'span ' + span; promo.classList.toggle('wide', span > 1);
+  };
+  addEventListener('resize', fitPromo);
   const items = n => n + (n === 1 ? ' piece' : ' pieces');
   const render = () => {
     const sel = picked(), shown = cards.filter(c => passes(c, sel)), n = chips.filter(isOn).length;
@@ -611,6 +618,7 @@ $$('.pdp-wish').forEach(w => w.addEventListener('click', () => { const on = w.ge
       $('small', c).textContent = k; c.disabled = !k && !isOn(c);
     });
     count.textContent = items(shown.length);
+    fitPromo();
     if (promo) promo.hidden = n > 0;  // the custom-piece card only sits in the full, unfiltered grid
     empty.hidden = shown.length > 0;
     $$('.fclear', panel).forEach(b => b.disabled = !n);
